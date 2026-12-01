@@ -22,10 +22,9 @@ export default function MotionWrapper({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 1, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: Math.min(delay, 0.2), ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}

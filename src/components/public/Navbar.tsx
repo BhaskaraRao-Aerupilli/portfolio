@@ -51,8 +51,8 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao' }: Navbar
     <header
       className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
         isScrolled
-          ? 'bg-canvas/85 backdrop-blur-md border-b border-hairline'
-          : 'bg-canvas/60 backdrop-blur-sm border-b border-transparent'
+          ? 'bg-canvas/95 backdrop-blur-md border-b border-hairline'
+          : 'bg-canvas/85 backdrop-blur-sm border-b border-transparent'
       }`}
     >
       <div className="max-w-editorial mx-auto px-6 h-16 flex items-center justify-between gap-4">

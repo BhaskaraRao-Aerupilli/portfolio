@@ -66,7 +66,7 @@ export default function Footer({ settings }: FooterProps) {
             <Mail className="w-4 h-4" />
           </a>
           <a
-            href="#hero"
+            href="#"
             aria-label="Back to top"
             className="p-2 rounded-lg border border-hairline hover:bg-surface-secondary text-ink-muted hover:text-ink transition-colors"
           >
