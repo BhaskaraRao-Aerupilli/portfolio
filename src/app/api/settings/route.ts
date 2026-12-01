@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { DEFAULT_SETTINGS } from "@/lib/data";
+import { requireAdminApi } from "@/lib/auth-guard";
+import { serializeStringArray, settingsSchema } from "@/lib/validations";
 
 export async function GET() {
   try {
@@ -13,74 +14,80 @@ export async function GET() {
       settings = await prisma.siteSettings.create({
         data: {
           id: "default-settings",
-          siteTitle: "Portfolio — Cinematic Creative Developer & Cloud Architect",
-          siteDescription: "Apple-grade portfolio featuring high performance systems, distributed cloud architecture, and immersive UI/UX experiences.",
-          authorName: "Alex Morgan",
-          authorTitle: "Staff Software Engineer & Creative Technologist",
-          email: "alex.morgan.dev@example.com",
-          phone: "+1 (555) 234-5678",
-          location: "San Francisco, CA (Open to Worldwide Remote)",
-          githubUrl: "https://github.com",
-          linkedinUrl: "https://linkedin.com",
-          twitterUrl: "https://twitter.com",
-          resumeUrl: "/resume.pdf",
-          ogImageUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-          enableCustomCursor: true,
+          siteTitle: DEFAULT_SETTINGS.siteTitle,
+          siteDescription: DEFAULT_SETTINGS.siteDescription,
+          authorName: DEFAULT_SETTINGS.authorName,
+          authorTitle: DEFAULT_SETTINGS.authorTitle,
+          email: DEFAULT_SETTINGS.email,
+          phone: DEFAULT_SETTINGS.phone,
+          location: DEFAULT_SETTINGS.location,
+          githubUrl: DEFAULT_SETTINGS.githubUrl,
+          linkedinUrl: DEFAULT_SETTINGS.linkedinUrl,
+          twitterUrl: DEFAULT_SETTINGS.twitterUrl,
+          resumeUrl: DEFAULT_SETTINGS.resumeUrl,
+          ogImageUrl: DEFAULT_SETTINGS.ogImageUrl,
+          aboutHeadline: DEFAULT_SETTINGS.aboutHeadline,
+          aboutBio: DEFAULT_SETTINGS.aboutBio,
+          aboutHighlights: DEFAULT_SETTINGS.aboutHighlights || "[]",
+          seoKeywords: DEFAULT_SETTINGS.seoKeywords,
+          canonicalUrl: DEFAULT_SETTINGS.canonicalUrl,
+          robotsIndex: true,
+          enableCustomCursor: false,
         },
       });
     }
 
     return NextResponse.json(settings);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch settings" }, { status: 500 });
   }
 }
 
 export async function PUT(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const { error } = await requireAdminApi();
+    if (error) return error;
 
-    const body = await req.json();
-    const { siteTitle, siteDescription, authorName, authorTitle, email, phone, location, githubUrl, linkedinUrl, twitterUrl, resumeUrl, ogImageUrl, enableCustomCursor } = body;
+    const json = await req.json();
+    const parsed = settingsSchema.safeParse(json);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "Invalid settings payload" },
+        { status: 400 }
+      );
+    }
+
+    const d = parsed.data;
+    const payload = {
+      siteTitle: d.siteTitle,
+      siteDescription: d.siteDescription,
+      authorName: d.authorName,
+      authorTitle: d.authorTitle,
+      email: d.email,
+      phone: d.phone || null,
+      location: d.location,
+      githubUrl: d.githubUrl || null,
+      linkedinUrl: d.linkedinUrl || null,
+      twitterUrl: d.twitterUrl || null,
+      resumeUrl: d.resumeUrl || null,
+      ogImageUrl: d.ogImageUrl || null,
+      aboutHeadline: d.aboutHeadline || null,
+      aboutBio: d.aboutBio || null,
+      aboutHighlights: serializeStringArray(d.aboutHighlights),
+      seoKeywords: d.seoKeywords || null,
+      canonicalUrl: d.canonicalUrl || null,
+      robotsIndex: d.robotsIndex,
+      enableCustomCursor: d.enableCustomCursor,
+    };
 
     const updated = await prisma.siteSettings.upsert({
       where: { id: "default-settings" },
-      update: {
-        siteTitle,
-        siteDescription,
-        authorName,
-        authorTitle,
-        email,
-        phone,
-        location,
-        githubUrl,
-        linkedinUrl,
-        twitterUrl,
-        resumeUrl,
-        ogImageUrl,
-        enableCustomCursor: Boolean(enableCustomCursor),
-      },
-      create: {
-        id: "default-settings",
-        siteTitle,
-        siteDescription,
-        authorName,
-        authorTitle,
-        email,
-        phone,
-        location,
-        githubUrl,
-        linkedinUrl,
-        twitterUrl,
-        resumeUrl,
-        ogImageUrl,
-        enableCustomCursor: Boolean(enableCustomCursor),
-      },
+      update: payload,
+      create: { id: "default-settings", ...payload },
     });
 
     return NextResponse.json(updated);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to update settings" }, { status: 500 });
   }
 }

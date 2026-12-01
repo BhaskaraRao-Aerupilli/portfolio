@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "sonner";
-import CustomCursor from "@/components/public/CustomCursor";
 import SmoothScrollProvider from "@/components/public/SmoothScrollProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { getSiteSettings } from "@/lib/data";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,27 +18,38 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Aerupilli Bhaskara Rao — Information Technology & Data Engineer",
-  description: "Portfolio of Aerupilli Bhaskara Rao. Google Cloud Certified Professional Data Engineer specializing in SQL, Python, Machine Learning recommendation engines, and scalable data solutions.",
-  keywords: [
-    "Aerupilli Bhaskara Rao",
-    "Data Engineer",
-    "Google Cloud Certified",
-    "Python",
-    "SQL",
-    "Machine Learning",
-    "PowerBI",
-    "Data Analytics",
-    "Django",
-    "Hyderabad"
-  ],
-  openGraph: {
-    title: "Aerupilli Bhaskara Rao — Information Technology & Data Engineer",
-    description: "Google Cloud Certified Professional Data Engineer with strong skills in SQL, Python, Data Analytics, and Machine Learning.",
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const keywords = settings.seoKeywords
+    ? settings.seoKeywords.split(",").map((k) => k.trim()).filter(Boolean)
+    : undefined;
+
+  return {
+    title: settings.siteTitle,
+    description: settings.siteDescription,
+    keywords,
+    robots: settings.robotsIndex === false ? { index: false, follow: false } : { index: true, follow: true },
+    alternates: settings.canonicalUrl ? { canonical: settings.canonicalUrl } : undefined,
+    openGraph: {
+      title: settings.siteTitle,
+      description: settings.siteDescription,
+      type: "website",
+      images: settings.ogImageUrl ? [{ url: settings.ogImageUrl }] : undefined,
+    },
+  };
+}
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('portfolio-theme');
+    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var isDark = stored === 'dark' || ((!stored || stored === 'system') && systemDark);
+    if (isDark) document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -45,13 +57,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen">
-        <SmoothScrollProvider>
-          <CustomCursor />
-          <Toaster position="top-right" theme="dark" richColors />
-          {children}
-        </SmoothScrollProvider>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="font-sans bg-canvas text-ink antialiased selection:bg-accent selection:text-white min-h-screen">
+        <ThemeProvider>
+          <SmoothScrollProvider>
+            <Toaster position="top-right" richColors />
+            {children}
+          </SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

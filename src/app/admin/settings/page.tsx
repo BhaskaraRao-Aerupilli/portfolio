@@ -1,15 +1,18 @@
 ﻿'use client';
 
 import React, { useState, useEffect } from 'react';
+import { Save, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 import AdminHeader from '@/components/admin/AdminHeader';
 import MediaUploader from '@/components/admin/MediaUploader';
-import { SiteSettingsData } from '@/types';
-import { Save, Settings, Loader2 } from 'lucide-react';
-import { toast } from 'sonner';
+import { parseJsonArray } from '@/lib/utils';
+import type { SiteSettingsData } from '@/types';
 
 export default function AdminSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [highlights, setHighlights] = useState<string[]>([]);
+  const [highlightInput, setHighlightInput] = useState('');
 
   const [formData, setFormData] = useState<SiteSettingsData>({
     id: 'default-settings',
@@ -25,7 +28,13 @@ export default function AdminSettingsPage() {
     twitterUrl: '',
     resumeUrl: '',
     ogImageUrl: '',
-    enableCustomCursor: true,
+    aboutHeadline: '',
+    aboutBio: '',
+    aboutHighlights: '[]',
+    seoKeywords: '',
+    canonicalUrl: '',
+    robotsIndex: true,
+    enableCustomCursor: false,
   });
 
   useEffect(() => {
@@ -37,8 +46,9 @@ export default function AdminSettingsPage() {
     try {
       const res = await fetch('/api/settings');
       if (res.ok) {
-        const data = await res.json();
+        const data: SiteSettingsData = await res.json();
         setFormData(data);
+        setHighlights(parseJsonArray<string>(data.aboutHighlights));
       }
     } catch {
       toast.error('Failed to load settings.');
@@ -54,13 +64,17 @@ export default function AdminSettingsPage() {
       const res = await fetch('/api/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          aboutHighlights: highlights,
+        }),
       });
 
+      const data = await res.json();
       if (res.ok) {
-        toast.success('Site settings saved successfully!');
+        toast.success('Settings & SEO saved.');
       } else {
-        toast.error('Failed to save settings.');
+        toast.error(data.error || 'Failed to save settings.');
       }
     } catch {
       toast.error('Error saving settings.');
@@ -69,10 +83,22 @@ export default function AdminSettingsPage() {
     }
   };
 
+  const addHighlight = () => {
+    const val = highlightInput.trim();
+    if (val) {
+      setHighlights([...highlights, val]);
+      setHighlightInput('');
+    }
+  };
+
+  const inputClass =
+    'w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline text-xs text-ink placeholder:text-ink-muted focus:outline-none focus:border-accent transition-colors';
+  const labelClass = 'block text-[11px] font-mono text-ink-muted uppercase tracking-wider mb-1.5';
+
   if (loading) {
     return (
-      <div className="py-32 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+      <div className="py-24 flex items-center justify-center">
+        <Loader2 className="w-6 h-6 text-accent animate-spin" />
       </div>
     );
   }
@@ -80,123 +106,246 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <AdminHeader
-        title="Site Settings & SEO Metadata"
-        subtitle="Configure profile branding, social channels, resume link, and search engine metadata."
+        title="Settings, About Me & SEO"
+        subtitle="Manage profile details, About Me content, social links, and search engine metadata."
       />
 
-      <form onSubmit={handleSubmit} className="glass-panel p-6 md:p-8 rounded-3xl border border-white/10 space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <form onSubmit={handleSubmit} className="space-y-6">
+        {/* Profile & Contact */}
+        <section className="card-clean p-6 sm:p-8 space-y-4">
+          <h2 className="text-base font-semibold text-ink pb-3 border-b border-hairline">
+            Profile &amp; Contact Information
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className={labelClass}>Author Name *</label>
+              <input
+                type="text"
+                required
+                value={formData.authorName}
+                onChange={(e) => setFormData({ ...formData, authorName: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>Professional Title *</label>
+              <input
+                type="text"
+                required
+                value={formData.authorTitle}
+                onChange={(e) => setFormData({ ...formData, authorTitle: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>Email *</label>
+              <input
+                type="email"
+                required
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>Phone</label>
+              <input
+                type="text"
+                value={formData.phone || ''}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>Location *</label>
+              <input
+                type="text"
+                required
+                value={formData.location}
+                onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>Resume URL</label>
+              <input
+                type="text"
+                value={formData.resumeUrl || ''}
+                onChange={(e) => setFormData({ ...formData, resumeUrl: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>GitHub URL</label>
+              <input
+                type="text"
+                value={formData.githubUrl || ''}
+                onChange={(e) => setFormData({ ...formData, githubUrl: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>LinkedIn URL</label>
+              <input
+                type="text"
+                value={formData.linkedinUrl || ''}
+                onChange={(e) => setFormData({ ...formData, linkedinUrl: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* About Me */}
+        <section className="card-clean p-6 sm:p-8 space-y-4">
+          <h2 className="text-base font-semibold text-ink pb-3 border-b border-hairline">
+            About Me Section
+          </h2>
           <div>
-            <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">Author Name *</label>
+            <label className={labelClass}>About Headline</label>
+            <input
+              type="text"
+              value={formData.aboutHeadline || ''}
+              onChange={(e) => setFormData({ ...formData, aboutHeadline: e.target.value })}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>About Bio</label>
+            <textarea
+              rows={4}
+              value={formData.aboutBio || ''}
+              onChange={(e) => setFormData({ ...formData, aboutBio: e.target.value })}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>Key Highlights</label>
+            <div className="flex gap-2 mb-2">
+              <input
+                type="text"
+                value={highlightInput}
+                onChange={(e) => setHighlightInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addHighlight();
+                  }
+                }}
+                placeholder="Add highlight and press Enter"
+                className={inputClass}
+              />
+              <button
+                type="button"
+                onClick={addHighlight}
+                className="px-3 py-2 rounded-lg border border-hairline bg-surface-secondary text-xs font-medium text-ink"
+              >
+                Add
+              </button>
+            </div>
+            <div className="space-y-1.5">
+              {highlights.map((item, i) => (
+                <div
+                  key={i}
+                  className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-canvas border border-hairline text-xs text-ink-secondary"
+                >
+                  <span>{item}</span>
+                  <button
+                    type="button"
+                    onClick={() => setHighlights(highlights.filter((_, idx) => idx !== i))}
+                    className="text-red-500 hover:underline text-[11px]"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SEO Metadata */}
+        <section className="card-clean p-6 sm:p-8 space-y-4">
+          <h2 className="text-base font-semibold text-ink pb-3 border-b border-hairline">
+            SEO &amp; Open Graph Metadata
+          </h2>
+          <div>
+            <label className={labelClass}>Site Title *</label>
             <input
               type="text"
               required
-              value={formData.authorName}
-              onChange={(e) => setFormData({ ...formData, authorName: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500"
+              value={formData.siteTitle}
+              onChange={(e) => setFormData({ ...formData, siteTitle: e.target.value })}
+              className={inputClass}
             />
           </div>
           <div>
-            <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">Professional Title *</label>
-            <input
-              type="text"
+            <label className={labelClass}>Meta Description *</label>
+            <textarea
+              rows={3}
               required
-              value={formData.authorTitle}
-              onChange={(e) => setFormData({ ...formData, authorTitle: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500"
+              value={formData.siteDescription}
+              onChange={(e) => setFormData({ ...formData, siteDescription: e.target.value })}
+              className={inputClass}
             />
           </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">Browser Title (SEO Meta)</label>
-          <input
-            type="text"
-            required
-            value={formData.siteTitle}
-            onChange={(e) => setFormData({ ...formData, siteTitle: e.target.value })}
-            className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">SEO Meta Description</label>
-          <textarea
-            rows={3}
-            value={formData.siteDescription}
-            onChange={(e) => setFormData({ ...formData, siteDescription: e.target.value })}
-            className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-neutral-300 focus:outline-none focus:border-blue-500 resize-none"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10">
-          <div>
-            <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">Email Address</label>
-            <input
-              type="email"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className={labelClass}>SEO Keywords</label>
+              <input
+                type="text"
+                value={formData.seoKeywords || ''}
+                onChange={(e) => setFormData({ ...formData, seoKeywords: e.target.value })}
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>Canonical Base URL</label>
+              <input
+                type="text"
+                value={formData.canonicalUrl || ''}
+                onChange={(e) => setFormData({ ...formData, canonicalUrl: e.target.value })}
+                placeholder="https://yourdomain.com"
+                className={inputClass}
+              />
+            </div>
           </div>
-          <div>
-            <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">Phone</label>
+
+          <div className="space-y-2">
+            <label className={labelClass}>Open Graph Image URL</label>
             <input
               type="text"
-              value={formData.phone || ''}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500"
+              value={formData.ogImageUrl || ''}
+              onChange={(e) => setFormData({ ...formData, ogImageUrl: e.target.value })}
+              className={inputClass}
+            />
+            <MediaUploader
+              value={formData.ogImageUrl || ''}
+              mediaType="image"
+              accept="image/*"
+              label="Upload OG Image"
+              onChange={(url) => setFormData({ ...formData, ogImageUrl: url })}
             />
           </div>
-          <div>
-            <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">Location</label>
-            <input
-              type="text"
-              value={formData.location}
-              onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500"
-            />
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">GitHub Profile</label>
+          <label className="inline-flex items-center gap-2 text-xs text-ink cursor-pointer pt-2">
             <input
-              type="url"
-              value={formData.githubUrl || ''}
-              onChange={(e) => setFormData({ ...formData, githubUrl: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500"
+              type="checkbox"
+              checked={formData.robotsIndex ?? true}
+              onChange={(e) => setFormData({ ...formData, robotsIndex: e.target.checked })}
+              className="rounded border-hairline text-accent"
             />
-          </div>
-          <div>
-            <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">LinkedIn Profile</label>
-            <input
-              type="url"
-              value={formData.linkedinUrl || ''}
-              onChange={(e) => setFormData({ ...formData, linkedinUrl: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-mono text-neutral-400 uppercase mb-2">Twitter Profile</label>
-            <input
-              type="url"
-              value={formData.twitterUrl || ''}
-              onChange={(e) => setFormData({ ...formData, twitterUrl: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-blue-500"
-            />
-          </div>
-        </div>
+            <span>Allow search engines to index this portfolio (robots index)</span>
+          </label>
+        </section>
 
-        <div className="pt-4 flex justify-end">
+        <div className="flex justify-end">
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center gap-2 px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-xs shadow-lg shadow-blue-500/25 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-accent text-white text-sm font-medium hover:opacity-90 disabled:opacity-50"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            <span>Save Settings</span>
+            <span>Save All Settings</span>
           </button>
         </div>
       </form>

@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
@@ -18,40 +18,66 @@ import {
   LogOut,
   ExternalLink,
   ShieldCheck,
+  Sun,
+  Moon,
 } from 'lucide-react';
+import { useTheme } from '@/components/providers/ThemeProvider';
+
+const navItems = [
+  { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
+  { name: 'Projects', href: '/admin/projects', icon: FolderGit2 },
+  { name: 'Certificates', href: '/admin/certificates', icon: Award },
+  { name: 'Skills', href: '/admin/skills', icon: Cpu },
+  { name: 'Experience', href: '/admin/experience', icon: Briefcase },
+  { name: 'Testimonials', href: '/admin/testimonials', icon: Quote },
+  { name: 'Homepage Hero', href: '/admin/hero', icon: Sparkles },
+  { name: 'Media Library', href: '/admin/media', icon: ImageIcon },
+  { name: 'Inquiries', href: '/admin/messages', icon: Mail },
+  { name: 'Settings & SEO', href: '/admin/settings', icon: Settings },
+];
 
 export default function AdminSidebar() {
   const pathname = usePathname();
+  const { resolvedTheme, toggleTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  const navItems = [
-    { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
-    { name: 'Projects', href: '/admin/projects', icon: FolderGit2 },
-    { name: 'Certificates', href: '/admin/certificates', icon: Award },
-    { name: 'Skills', href: '/admin/skills', icon: Cpu },
-    { name: 'Experience', href: '/admin/experience', icon: Briefcase },
-    { name: 'Testimonials', href: '/admin/testimonials', icon: Quote },
-    { name: 'Hero Content', href: '/admin/hero', icon: Sparkles },
-    { name: 'Media Library', href: '/admin/media', icon: ImageIcon },
-    { name: 'Inquiries', href: '/admin/messages', icon: Mail },
-    { name: 'Site Settings', href: '/admin/settings', icon: Settings },
-  ];
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
-    <aside className="w-64 bg-[#0a0a0f] border-r border-white/10 flex flex-col justify-between p-4 h-screen sticky top-0">
+    <aside className="w-full md:w-64 bg-surface border-b md:border-b-0 md:border-r border-hairline flex flex-col justify-between p-4 md:h-screen md:sticky md:top-0 shrink-0">
       <div>
-        {/* Brand Header */}
-        <div className="flex items-center gap-3 px-3 py-4 mb-4 border-b border-white/10">
-          <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-600/30">
-            <ShieldCheck className="w-5 h-5" />
+        <div className="flex items-center justify-between px-3 py-3 mb-4 border-b border-hairline">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center">
+              <ShieldCheck className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="font-semibold text-sm text-ink tracking-tight">Portfolio CMS</h2>
+              <p className="text-[11px] text-ink-muted font-mono">Admin</p>
+            </div>
           </div>
-          <div>
-            <h2 className="font-bold text-sm text-white tracking-tight">Portfolio Admin</h2>
-            <p className="text-[11px] text-neutral-500 font-mono">Control Center</p>
-          </div>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="p-1.5 rounded-lg border border-hairline hover:bg-surface-secondary text-ink-secondary hover:text-ink transition-colors"
+          >
+            {mounted ? (
+              resolvedTheme === 'dark' ? (
+                <Sun className="w-3.5 h-3.5" />
+              ) : (
+                <Moon className="w-3.5 h-3.5" />
+              )
+            ) : (
+              <span className="w-3.5 h-3.5 block" />
+            )}
+          </button>
         </div>
 
-        {/* Navigation Items */}
-        <nav className="space-y-1">
+        <nav className="flex md:flex-col gap-1 overflow-x-auto pb-2 md:pb-0">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -60,13 +86,13 @@ export default function AdminSidebar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'bg-blue-600 text-white font-semibold shadow-md shadow-blue-600/20'
-                    : 'text-neutral-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-accent text-white'
+                    : 'text-ink-secondary hover:text-ink hover:bg-surface-secondary'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-neutral-500'}`} />
+                <Icon className="w-4 h-4 shrink-0" />
                 <span>{item.name}</span>
               </Link>
             );
@@ -74,23 +100,22 @@ export default function AdminSidebar() {
         </nav>
       </div>
 
-      {/* Footer Actions */}
-      <div className="pt-4 border-t border-white/10 space-y-2">
+      <div className="hidden md:block pt-4 border-t border-hairline space-y-1">
         <Link
           href="/"
           target="_blank"
-          className="flex items-center justify-between px-3 py-2 rounded-xl text-xs text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
+          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs text-ink-secondary hover:text-ink hover:bg-surface-secondary transition-colors"
         >
           <span className="flex items-center gap-2">
-            <ExternalLink className="w-3.5 h-3.5 text-neutral-500" />
+            <ExternalLink className="w-3.5 h-3.5" />
             <span>View Live Site</span>
           </span>
-          <span className="text-[10px] font-mono text-neutral-600">⌘P</span>
         </Link>
 
         <button
+          type="button"
           onClick={() => signOut({ callbackUrl: '/admin/login' })}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all font-medium"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors font-medium"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>Sign Out</span>

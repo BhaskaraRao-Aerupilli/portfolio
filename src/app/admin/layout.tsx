@@ -1,19 +1,18 @@
 ﻿import React from 'react';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import SessionProviderWrapper from '@/components/admin/SessionProviderWrapper';
+import { getAdminSession } from '@/lib/auth-guard';
 
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getServerSession(authOptions);
+  const session = await getAdminSession();
 
   return (
     <SessionProviderWrapper>
-      <div className="min-h-screen bg-[#08080c] text-[#f5f5f7] flex">
+      <div className="min-h-screen bg-canvas text-ink flex flex-col md:flex-row">
         {session && <AdminSidebar />}
         <main className="flex-1 min-w-0 p-6 md:p-10 min-h-screen overflow-y-auto">
           {children}

@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getAdminSession, requireAdminApi } from "@/lib/auth-guard";
+import { projectSchema, serializeStringArray } from "@/lib/validations";
 
 // GET /api/projects/[id]
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   try {
+    const adminSession = await getAdminSession();
     const project = await prisma.project.findFirst({
       where: {
         OR: [{ id: params.id }, { slug: params.id }],
+        ...(adminSession ? {} : { status: "PUBLISHED" }),
       },
     });
 
@@ -16,7 +18,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
       return NextResponse.json({ error: "Project not found" }, { status: 404 });
     }
     return NextResponse.json(project);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch project" }, { status: 500 });
   }
 }
@@ -24,44 +26,45 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
 // PUT /api/projects/[id]
 export async function PUT(req: Request, { params }: { params: { id: string } }) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const { error } = await requireAdminApi();
+    if (error) return error;
+
+    const json = await req.json();
+    const parsed = projectSchema.safeParse(json);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "Invalid project payload" },
+        { status: 400 }
+      );
     }
 
-    const body = await req.json();
-    const {
-      title,
-      subtitle,
-      description,
-      longDescription,
-      category,
-      coverMediaUrl,
-      coverMediaType,
-      galleryMedia,
-      techStack,
-      liveUrl,
-      githubUrl,
-      isFeatured,
-      order,
-    } = body;
-
+    const data = parsed.data;
     const updated = await prisma.project.update({
       where: { id: params.id },
       data: {
-        title,
-        subtitle: subtitle || null,
-        description,
-        longDescription: longDescription || null,
-        category,
-        coverMediaUrl,
-        coverMediaType,
-        galleryMedia: typeof galleryMedia === "string" ? galleryMedia : JSON.stringify(galleryMedia || []),
-        techStack: typeof techStack === "string" ? techStack : JSON.stringify(techStack || []),
-        liveUrl: liveUrl || null,
-        githubUrl: githubUrl || null,
-        isFeatured: Boolean(isFeatured),
-        order: Number(order) || 0,
+        title: data.title,
+        subtitle: data.subtitle || null,
+        description: data.description,
+        longDescription: data.longDescription || null,
+        problemStatement: data.problemStatement || null,
+        solution: data.solution || null,
+        architecture: data.architecture || null,
+        features: serializeStringArray(data.features),
+        challenges: data.challenges || null,
+        contribution: data.contribution || null,
+        category: data.category,
+        coverMediaUrl: data.coverMediaUrl,
+        coverMediaType: data.coverMediaType,
+        galleryMedia:
+          typeof data.galleryMedia === "string"
+            ? data.galleryMedia
+            : JSON.stringify(data.galleryMedia || []),
+        techStack: serializeStringArray(data.techStack),
+        liveUrl: data.liveUrl || null,
+        githubUrl: data.githubUrl || null,
+        isFeatured: data.isFeatured,
+        status: data.status,
+        order: data.order,
       },
     });
 
@@ -75,10 +78,8 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
 // DELETE /api/projects/[id]
 export async function DELETE(req: Request, { params }: { params: { id: string } }) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const { error } = await requireAdminApi();
+    if (error) return error;
 
     await prisma.project.delete({
       where: { id: params.id },

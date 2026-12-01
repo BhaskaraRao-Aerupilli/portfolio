@@ -1,3 +1,5 @@
+export type PublishStatus = "DRAFT" | "PUBLISHED";
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -5,14 +7,21 @@ export interface ProjectItem {
   subtitle?: string | null;
   description: string;
   longDescription?: string | null;
+  problemStatement?: string | null;
+  solution?: string | null;
+  architecture?: string | null;
+  features: string; // JSON stringified string[]
+  challenges?: string | null;
+  contribution?: string | null;
   category: string;
   coverMediaUrl: string;
   coverMediaType: "image" | "video" | string;
-  galleryMedia: string; // parsed as Array<{ url: string; type: "image" | "video"; caption?: string }>
-  techStack: string; // parsed as string[]
+  galleryMedia: string; // JSON stringified GalleryMediaItem[]
+  techStack: string; // JSON stringified string[]
   liveUrl?: string | null;
   githubUrl?: string | null;
   isFeatured: boolean;
+  status: PublishStatus | string;
   order: number;
   createdAt: Date | string;
   updatedAt: Date | string;
@@ -35,7 +44,8 @@ export interface CertificateItem {
   mediaUrl: string;
   mediaType: "image" | "video" | string;
   category: string;
-  tags: string; // parsed as string[]
+  tags: string; // JSON stringified string[]
+  status: PublishStatus | string;
   order: number;
   createdAt: Date | string;
   updatedAt: Date | string;
@@ -47,6 +57,7 @@ export interface SkillItem {
   category: string;
   proficiency: number;
   icon?: string | null;
+  status: PublishStatus | string;
   order: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -61,7 +72,8 @@ export interface ExperienceItem {
   endDate?: string | null;
   isCurrent: boolean;
   description: string;
-  achievements: string; // parsed as string[]
+  achievements: string; // JSON stringified string[]
+  status: PublishStatus | string;
   order: number;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -133,6 +145,12 @@ export interface SiteSettingsData {
   twitterUrl?: string | null;
   resumeUrl?: string | null;
   ogImageUrl?: string | null;
+  aboutHeadline?: string | null;
+  aboutBio?: string | null;
+  aboutHighlights?: string; // JSON stringified string[]
+  seoKeywords?: string | null;
+  canonicalUrl?: string | null;
+  robotsIndex?: boolean;
   enableCustomCursor: boolean;
   updatedAt?: Date | string;
 }

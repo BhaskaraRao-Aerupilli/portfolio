@@ -1,39 +1,50 @@
-﻿'use client';
-
-import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
-import { SiteSettingsData } from '@/types';
+﻿import React from 'react';
+import Link from 'next/link';
+import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import type { SiteSettingsData } from '@/types';
 
 interface FooterProps {
   settings: SiteSettingsData;
 }
 
 export default function Footer({ settings }: FooterProps) {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 dark:border-white/10 py-12 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-slate-500 dark:text-slate-400">
-        <div>
-          <p className="font-semibold text-slate-800 dark:text-slate-200">
-            {settings.authorName}
-          </p>
-          <p className="mt-0.5">
-            {settings.authorTitle}
+    <footer className="border-t border-hairline bg-surface">
+      <div className="max-w-editorial mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="text-center sm:text-left">
+          <p className="text-sm font-semibold text-ink">{settings.authorName}</p>
+          <p className="text-xs text-ink-muted mt-0.5">
+            &copy; {year} &middot; {settings.authorTitle}
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 text-xs text-ink-secondary">
+          <Link href="/#projects" className="hover:text-ink transition-colors">
+            Projects
+          </Link>
+          <Link href="/#about" className="hover:text-ink transition-colors">
+            About
+          </Link>
+          <Link href="/#experience" className="hover:text-ink transition-colors">
+            Experience
+          </Link>
+          <Link href="/#contact" className="hover:text-ink transition-colors">
+            Contact
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2">
           {settings.githubUrl && (
             <a
               href={settings.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-900 dark:hover:text-white transition-colors"
+              aria-label="GitHub"
+              className="p-2 rounded-lg border border-hairline hover:bg-surface-secondary text-ink-muted hover:text-ink transition-colors"
             >
-              GitHub
+              <Github className="w-4 h-4" />
             </a>
           )}
           {settings.linkedinUrl && (
@@ -41,18 +52,26 @@ export default function Footer({ settings }: FooterProps) {
               href={settings.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-900 dark:hover:text-white transition-colors"
+              aria-label="LinkedIn"
+              className="p-2 rounded-lg border border-hairline hover:bg-surface-secondary text-ink-muted hover:text-ink transition-colors"
             >
-              LinkedIn
+              <Linkedin className="w-4 h-4" />
             </a>
           )}
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors ml-2"
+          <a
+            href={`mailto:${settings.email}`}
+            aria-label="Email"
+            className="p-2 rounded-lg border border-hairline hover:bg-surface-secondary text-ink-muted hover:text-ink transition-colors"
           >
-            <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+            <Mail className="w-4 h-4" />
+          </a>
+          <a
+            href="#hero"
+            aria-label="Back to top"
+            className="p-2 rounded-lg border border-hairline hover:bg-surface-secondary text-ink-muted hover:text-ink transition-colors"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </footer>

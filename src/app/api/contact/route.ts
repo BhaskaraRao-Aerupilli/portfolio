@@ -1,44 +1,59 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { requireAdminApi } from "@/lib/auth-guard";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { contactSchema } from "@/lib/validations";
 
 // GET /api/contact - Admin view all messages
 export async function GET() {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const { error } = await requireAdminApi();
+    if (error) return error;
 
     const messages = await prisma.contactMessage.findMany({
       orderBy: { createdAt: "desc" },
     });
     return NextResponse.json(messages);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch messages" }, { status: 500 });
   }
 }
 
-// POST /api/contact - Public contact submission
+// POST /api/contact - Public contact submission (rate limited + validated)
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const { name, email, subject, message } = body;
+    const ip = getClientIp(req);
+    const { allowed, retryAfterSec } = checkRateLimit(`contact:${ip}`, 5, 60_000);
+    if (!allowed) {
+      return NextResponse.json(
+        { error: `Too many requests. Please try again in ${retryAfterSec}s.` },
+        { status: 429 }
+      );
+    }
 
-    if (!name || !email || !message) {
-      return NextResponse.json({ error: "Name, email, and message are required." }, { status: 400 });
+    const json = await req.json();
+    const parsed = contactSchema.safeParse(json);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "Invalid contact form input." },
+        { status: 400 }
+      );
     }
 
     const saved = await prisma.contactMessage.create({
       data: {
-        name,
-        email,
-        subject: subject || null,
-        message,
+        name: parsed.data.name,
+        email: parsed.data.email,
+        subject: parsed.data.subject || null,
+        message: parsed.data.message,
       },
     });
 
-    return NextResponse.json({ success: true, message: "Thank you! Your message has been received.", id: saved.id }, { status: 201 });
-  } catch (error) {
+    return NextResponse.json(
+      { success: true, message: "Thank you! Your message has been received.", id: saved.id },
+      { status: 201 }
+    );
+  } catch {
     return NextResponse.json({ error: "Failed to submit message." }, { status: 500 });
   }
 }
@@ -46,8 +61,8 @@ export async function POST(req: Request) {
 // DELETE /api/contact?id=... - Admin delete message
 export async function DELETE(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const { error } = await requireAdminApi();
+    if (error) return error;
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");
@@ -56,7 +71,7 @@ export async function DELETE(req: Request) {
 
     await prisma.contactMessage.delete({ where: { id } });
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to delete message" }, { status: 500 });
   }
 }
@@ -64,11 +79,14 @@ export async function DELETE(req: Request) {
 // PATCH /api/contact - Mark as read
 export async function PATCH(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
-    if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const { error } = await requireAdminApi();
+    if (error) return error;
 
     const body = await req.json();
     const { id, isRead } = body;
+    if (!id || typeof id !== "string") {
+      return NextResponse.json({ error: "Message ID is required." }, { status: 400 });
+    }
 
     const updated = await prisma.contactMessage.update({
       where: { id },
@@ -76,7 +94,7 @@ export async function PATCH(req: Request) {
     });
 
     return NextResponse.json(updated);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to update status" }, { status: 500 });
   }
 }
