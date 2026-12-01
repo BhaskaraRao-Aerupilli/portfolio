@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HeroSection {
+  id               String   @id @default("default-hero")
+  badge            String   @default("Crafting Next-Generation Digital Experiences")
+  headline         String   @default("Engineering Perfection at the Intersection of Design & Performance.")
+  subtext          String   @default("Senior Full-Stack Engineer & Creative Developer specializing in high-throughput cloud systems, immersive Apple-grade user interfaces, and scalable architectures.")
+  bgVideoUrl       String?  @default("/videos/hero-ambient.mp4")
+  posterUrl        String?  @default("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=2000&q=80")
+  primaryCtaText   String   @default("Explore Projects")
+  primaryCtaLink   String   @default("#projects")
+  secondaryCtaText String   @default("Get In Touch")
+  secondaryCtaLink String   @default("#contact")
+  scrubVideoUrl    String?  @default("")
+  updatedAt        DateTime @updatedAt
+}
+
+model Project {
+  id             String   @id @default(cuid())
+  title          String
+  slug           String   @unique
+  subtitle       String?
+  description    String
+  longDescription String?
+  category       String   @default("Web Application")
+  coverMediaUrl  String
+  coverMediaType String   @default("image") // "image" | "video"
+  galleryMedia   String   @default("[]") // JSON string array of { url, type, caption }
+  techStack      String   @default("[]") // JSON string array of tags e.g. ["Next.js", "TypeScript", "GSAP"]
+  liveUrl        String?
+  githubUrl      String?
+  isFeatured     Boolean  @default(false)
+  order          Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Certificate {
+  id             String   @id @default(cuid())
+  title          String
+  issuer         String
+  issueDate      String
+  expiryDate     String?
+  credentialId   String?
+  credentialUrl  String?
+  mediaUrl       String
+  mediaType      String   @default("image") // "image" | "video"
+  category       String   @default("Cloud & Infrastructure") // "Cloud", "Web Dev", "AI/ML", "DevOps", "Security"
+  tags           String   @default("[]") // JSON string array e.g. ["AWS", "Solutions Architect"]
+  order          Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   @default("Frontend") // "Frontend", "Backend", "Cloud / DevOps", "Architecture & AI"
+  proficiency Int      @default(90) // 1-100
+  icon        String?  @default("Code2")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Experience {
+  id           String   @id @default(cuid())
+  role         String
+  company      String
+  location     String?
+  startDate    String
+  endDate      String?
+  isCurrent    Boolean  @default(false)
+  description  String
+  achievements String   @default("[]") // JSON string array of bullet points
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  company   String
+  quote     String
+  avatarUrl String?
+  rating    Int      @default(5)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model MediaFile {
+  id           String   @id @default(cuid())
+  name         String
+  originalName String
+  url          String
+  publicId     String?
+  mimeType     String
+  size         Int
+  mediaType    String   @default("image") // "image" | "video" | "document"
+  width        Int?
+  height       Int?
+  createdAt    DateTime @default(now())
+}
+
+model SiteSettings {
+  id                 String   @id @default("default-settings")
+  siteTitle          String   @default("Portfolio — Cinematic Creative Developer & Cloud Architect")
+  siteDescription    String   @default("Apple-grade portfolio featuring high performance systems, distributed cloud architecture, and immersive UI/UX experiences.")
+  authorName         String   @default("Alex Morgan")
+  authorTitle        String   @default("Staff Software Engineer & Creative Technologist")
+  email              String   @default("alex.morgan.dev@example.com")
+  phone              String?  @default("+1 (555) 234-5678")
+  location           String   @default("San Francisco, CA (Open to Worldwide Remote)")
+  githubUrl          String?  @default("https://github.com")
+  linkedinUrl        String?  @default("https://linkedin.com")
+  twitterUrl         String?  @default("https://twitter.com")
+  resumeUrl          String?  @default("/resume.pdf")
+  ogImageUrl         String?  @default("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80")
+  enableCustomCursor Boolean  @default(true)
+  updatedAt          DateTime @updatedAt
+}
