@@ -44,8 +44,18 @@ export default async function ProjectDetailPage({
   params,
   searchParams,
 }: ProjectPageProps) {
-  const session = await getServerSession(authOptions);
-  const isAdminPreview = Boolean(session && searchParams?.preview === '1');
+  let isAdminPreview = false;
+  if (
+    searchParams?.preview === '1' &&
+    (process.env.NODE_ENV !== 'production' || process.env.ENABLE_ADMIN === 'true')
+  ) {
+    try {
+      const session = await getServerSession(authOptions);
+      isAdminPreview = Boolean(session);
+    } catch {
+      isAdminPreview = false;
+    }
+  }
 
   const [project, settings] = await Promise.all([
     getProjectBySlug(params.slug, isAdminPreview),
