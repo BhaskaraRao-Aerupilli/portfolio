@@ -58,7 +58,7 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="min-h-screen bg-canvas text-ink flex flex-col">
-      <Navbar authorName={settings.authorName} />
+      <Navbar authorName={settings.authorName} resumeUrl={settings.resumeUrl} />
       <main className="flex-1">
         <ProjectDetailView
           project={project}

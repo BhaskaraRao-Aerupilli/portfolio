@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 875" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="875" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A1024"/>
+      <stop offset="1" stop-color="#2A1626"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 210) rotate(48) scale(560 480)">
+      <stop stop-color="#F59E0B" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1100 660) rotate(-40) scale(540 460)">
+      <stop stop-color="#FB7185" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(880 170) rotate(140) scale(360 300)">
+      <stop stop-color="#A78BFA" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" stroke="#FDE68A" stroke-opacity=".07"/>
+    </pattern>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#F59E0B"/>
+      <stop offset=".55" stop-color="#FB7185"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#FB7185"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="875" fill="url(#bg)"/>
+  <rect width="1400" height="875" fill="url(#grid)"/>
+  <rect width="1400" height="875" fill="url(#g1)"/>
+  <rect width="1400" height="875" fill="url(#g2)"/>
+  <rect width="1400" height="875" fill="url(#g3)"/>
+
+  <!-- Skill mapping graph -->
+  <g>
+    <!-- Connections -->
+    <path d="M560 448 L330 300 M560 448 L300 610 M560 448 L820 230 M560 448 L1060 330 M560 448 L1090 590 M560 448 L820 668" stroke="#FBBF24" stroke-opacity=".28" stroke-width="1.5"/>
+
+    <!-- Resume card -->
+    <g transform="translate(430 300) rotate(-4)">
+      <rect width="270" height="330" rx="26" fill="url(#card)" stroke="#FBBF24" stroke-opacity=".5" stroke-width="1.5"/>
+      <circle cx="66" cy="70" r="28" fill="#F59E0B" fill-opacity=".3" stroke="#FBBF24"/>
+      <circle cx="66" cy="62" r="10" fill="#FDE68A" fill-opacity=".8"/>
+      <path d="M46 88 C50 74 82 74 86 88" fill="#FDE68A" fill-opacity=".6"/>
+      <rect x="112" y="54" width="110" height="12" rx="6" fill="#FDE68A" fill-opacity=".85"/>
+      <rect x="112" y="76" width="76" height="8" rx="4" fill="#FDE68A" fill-opacity=".4"/>
+      <rect x="34" y="128" width="200" height="1" fill="#FDE68A" fill-opacity=".2"/>
+      <rect x="34" y="150" width="90" height="8" rx="4" fill="#FDE68A" fill-opacity=".55"/>
+      <rect x="34" y="172" width="196" height="7" rx="3.5" fill="#FDE68A" fill-opacity=".28"/>
+      <rect x="34" y="190" width="160" height="7" rx="3.5" fill="#FDE68A" fill-opacity=".28"/>
+      <rect x="34" y="224" width="90" height="8" rx="4" fill="#FDE68A" fill-opacity=".55"/>
+      <g>
+        <rect x="34" y="248" width="66" height="24" rx="12" fill="#F59E0B" fill-opacity=".3"/>
+        <rect x="108" y="248" width="78" height="24" rx="12" fill="#FB7185" fill-opacity=".3"/>
+        <rect x="194" y="248" width="50" height="24" rx="12" fill="#A78BFA" fill-opacity=".3"/>
+        <rect x="34" y="282" width="86" height="24" rx="12" fill="#F59E0B" fill-opacity=".3"/>
+        <rect x="128" y="282" width="62" height="24" rx="12" fill="#FB7185" fill-opacity=".3"/>
+      </g>
+    </g>
+
+    <!-- Skill nodes -->
+    <g>
+      <circle cx="330" cy="300" r="46" fill="#2B1724" stroke="#FBBF24" stroke-width="2"/>
+      <circle cx="330" cy="300" r="32" stroke="#FBBF24" stroke-opacity=".35" stroke-width="6"/>
+      <circle cx="330" cy="300" r="20" fill="url(#pill)"/>
+      <rect x="316" y="292" width="28" height="16" rx="8" fill="#2B1724" fill-opacity=".55"/>
+
+      <circle cx="300" cy="610" r="40" fill="#2B1724" stroke="#FB7185" stroke-width="2"/>
+      <path d="M280 610 L294 624 L322 594" stroke="#FDE68A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <circle cx="820" cy="230" r="42" fill="#2B1724" stroke="#A78BFA" stroke-width="2"/>
+      <rect x="798" y="220" width="44" height="7" rx="3.5" fill="#DDD6FE" fill-opacity=".85"/>
+      <rect x="798" y="234" width="30" height="7" rx="3.5" fill="#DDD6FE" fill-opacity=".55"/>
+
+      <circle cx="1060" cy="330" r="48" fill="#2B1724" stroke="#FBBF24" stroke-width="2"/>
+      <rect x="1034" y="316" width="52" height="28" rx="8" fill="#F59E0B" fill-opacity=".35"/>
+      <circle cx="1060" cy="330" r="8" fill="#FDE68A"/>
+
+      <circle cx="1090" cy="590" r="40" fill="#2B1724" stroke="#FB7185" stroke-width="2"/>
+      <path d="M1072 604 L1088 576 L1104 600 L1114 586" stroke="#FDBA74" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <circle cx="820" cy="668" r="36" fill="#2B1724" stroke="#FBBF24" stroke-width="2"/>
+      <circle cx="820" cy="668" r="14" fill="url(#pill)"/>
+    </g>
+  </g>
+
+</svg>

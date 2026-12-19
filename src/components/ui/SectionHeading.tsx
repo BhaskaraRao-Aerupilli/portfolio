@@ -19,19 +19,22 @@ export default function SectionHeading({
   return (
     <div
       className={cn(
-        'mb-12 md:mb-14',
-        align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl',
+        'mb-12 md:mb-16',
+        align === 'center' ? 'text-center mx-auto max-w-3xl' : 'max-w-3xl',
         className
       )}
     >
-      <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent font-medium mb-3">
-        {eyebrow}
-      </p>
-      <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-ink leading-[1.15]">
+      <div className={cn('mb-4 flex', align === 'center' && 'justify-center')}>
+        <span className="eyebrow-pill">
+          <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-accent-2" aria-hidden="true" />
+          {eyebrow}
+        </span>
+      </div>
+      <h2 className="font-display text-3xl sm:text-4xl md:text-[2.6rem] font-semibold tracking-[-0.03em] text-ink leading-[1.12] text-balance">
         {title}
       </h2>
       {description && (
-        <p className="mt-3.5 text-base text-ink-secondary leading-relaxed">
+        <p className="mt-4 text-base md:text-[1.05rem] text-ink-secondary leading-relaxed">
           {description}
         </p>
       )}

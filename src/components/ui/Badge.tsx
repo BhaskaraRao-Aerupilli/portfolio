@@ -14,14 +14,14 @@ export default function Badge({
 }: BadgeProps) {
   const variants = {
     default: 'bg-surface-secondary text-ink-secondary border border-hairline',
-    accent: 'bg-accent-soft text-accent border border-accent/20',
+    accent: 'bg-accent-soft text-accent border border-transparent',
     outline: 'bg-transparent text-ink-muted border border-hairline',
   };
 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono tracking-tight',
+        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono tracking-tight leading-none',
         variants[variant],
         className
       )}

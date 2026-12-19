@@ -5,16 +5,23 @@ import { getToken } from "next-auth/jwt";
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    const token = await getToken({
-      req,
-      secret: process.env.NEXTAUTH_SECRET,
-    });
+  if (pathname.startsWith("/admin")) {
+    // Hide admin panel completely in production deployments unless explicitly enabled
+    if (process.env.NODE_ENV === "production" && process.env.ENABLE_ADMIN !== "true") {
+      return NextResponse.rewrite(new URL("/not-found", req.url));
+    }
 
-    if (!token || token.role !== "ADMIN") {
-      const loginUrl = new URL("/admin/login", req.url);
-      loginUrl.searchParams.set("callbackUrl", pathname);
-      return NextResponse.redirect(loginUrl);
+    if (pathname !== "/admin/login") {
+      const token = await getToken({
+        req,
+        secret: process.env.NEXTAUTH_SECRET,
+      });
+
+      if (!token || token.role !== "ADMIN") {
+        const loginUrl = new URL("/admin/login", req.url);
+        loginUrl.searchParams.set("callbackUrl", pathname);
+        return NextResponse.redirect(loginUrl);
+      }
     }
   }
 

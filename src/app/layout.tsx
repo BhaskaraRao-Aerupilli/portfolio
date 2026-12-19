@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import { Toaster } from "sonner";
 import SmoothScrollProvider from "@/components/public/SmoothScrollProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -12,11 +12,26 @@ const inter = Inter({
   display: "swap",
 });
 
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora",
+  display: "swap",
+});
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f6fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#06070b" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
@@ -24,7 +39,16 @@ export async function generateMetadata(): Promise<Metadata> {
     ? settings.seoKeywords.split(",").map((k) => k.trim()).filter(Boolean)
     : undefined;
 
+  const baseUrl = settings.canonicalUrl || process.env.NEXTAUTH_URL || "http://localhost:3000";
+  let metadataBase: URL;
+  try {
+    metadataBase = new URL(baseUrl);
+  } catch {
+    metadataBase = new URL("http://localhost:3000");
+  }
+
   return {
+    metadataBase,
     title: settings.siteTitle,
     description: settings.siteDescription,
     keywords,
@@ -34,7 +58,15 @@ export async function generateMetadata(): Promise<Metadata> {
       title: settings.siteTitle,
       description: settings.siteDescription,
       type: "website",
-      images: settings.ogImageUrl ? [{ url: settings.ogImageUrl }] : undefined,
+      images: settings.ogImageUrl
+        ? [{ url: settings.ogImageUrl, width: 1200, height: 630, alt: settings.siteTitle }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: settings.siteTitle,
+      description: settings.siteDescription,
+      images: settings.ogImageUrl ? [settings.ogImageUrl] : undefined,
     },
   };
 }
@@ -60,7 +92,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

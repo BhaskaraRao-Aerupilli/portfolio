@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 875" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="875" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#041316"/>
+      <stop offset="1" stop-color="#0B2730"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 240) rotate(48) scale(560 480)">
+      <stop stop-color="#10B981" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1100 640) rotate(-40) scale(540 460)">
+      <stop stop-color="#22D3EE" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" stroke="#A7F3D0" stroke-opacity=".07"/>
+    </pattern>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#34D399"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="875" fill="url(#bg)"/>
+  <rect width="1400" height="875" fill="url(#grid)"/>
+  <rect width="1400" height="875" fill="url(#g1)"/>
+  <rect width="1400" height="875" fill="url(#g2)"/>
+
+  <!-- Stacked publishing cards -->
+  <g transform="translate(700 455)">
+    <g transform="rotate(-8) translate(-210 -150)">
+      <rect width="400" height="270" rx="24" fill="url(#page)" stroke="#6EE7B7" stroke-opacity=".22"/>
+    </g>
+    <g transform="rotate(5) translate(-120 -132)">
+      <rect width="420" height="280" rx="24" fill="url(#page)" stroke="#6EE7B7" stroke-opacity=".3"/>
+    </g>
+    <g transform="rotate(-1) translate(-230 -146)">
+      <rect width="460" height="300" rx="26" fill="#072229" fill-opacity=".92" stroke="#34D399" stroke-opacity=".5" stroke-width="1.5"/>
+      <rect x="34" y="34" width="92" height="26" rx="13" fill="#10B981" fill-opacity=".28"/>
+      <rect x="50" y="44" width="60" height="6" rx="3" fill="#6EE7B7"/>
+      <rect x="34" y="86" width="238" height="18" rx="9" fill="#D1FAE5" fill-opacity=".8"/>
+      <rect x="34" y="118" width="330" height="10" rx="5" fill="#A7F3D0" fill-opacity=".38"/>
+      <rect x="34" y="140" width="290" height="10" rx="5" fill="#A7F3D0" fill-opacity=".38"/>
+      <rect x="34" y="162" width="310" height="10" rx="5" fill="#A7F3D0" fill-opacity=".38"/>
+      <rect x="34" y="184" width="168" height="10" rx="5" fill="#A7F3D0" fill-opacity=".38"/>
+      <rect x="212" y="178" width="4" height="22" rx="2" fill="#34D399"/>
+
+      <!-- Audio waveform -->
+      <g transform="translate(34 226)">
+        <rect width="392" height="44" rx="14" fill="#0E3340" stroke="#22D3EE" stroke-opacity=".35"/>
+        <g fill="url(#accent)">
+          <rect x="22" y="15" width="4" height="14" rx="2"/>
+          <rect x="34" y="10" width="4" height="24" rx="2"/>
+          <rect x="46" y="6" width="4" height="32" rx="2"/>
+          <rect x="58" y="13" width="4" height="18" rx="2"/>
+          <rect x="70" y="9" width="4" height="26" rx="2"/>
+          <rect x="82" y="16" width="4" height="12" rx="2"/>
+          <rect x="94" y="11" width="4" height="22" rx="2"/>
+          <rect x="106" y="7" width="4" height="30" rx="2"/>
+          <rect x="118" y="14" width="4" height="16" rx="2"/>
+        </g>
+        <rect x="150" y="18" width="106" height="7" rx="3.5" fill="#A7F3D0" fill-opacity=".35"/>
+        <circle cx="360" cy="22" r="12" fill="#10B981" fill-opacity=".3" stroke="#6EE7B7"/>
+        <path d="M356 22 L364 22 M360 18 L364 22 L360 26" stroke="#D1FAE5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+</svg>

@@ -242,6 +242,7 @@ export default function AdminProjectsPage() {
                         src={project.coverMediaUrl}
                         alt={project.title}
                         fill
+                        unoptimized
                         className="object-cover"
                         sizes="400px"
                       />

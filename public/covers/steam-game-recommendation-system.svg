@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 875" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="875" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#130B2B"/>
+      <stop offset="1" stop-color="#0E1B3A"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 210) rotate(48) scale(560 480)">
+      <stop stop-color="#A855F7" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1100 650) rotate(-40) scale(540 460)">
+      <stop stop-color="#EC4899" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(900 160) rotate(140) scale(360 300)">
+      <stop stop-color="#6366F1" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" stroke="#DDD6FE" stroke-opacity=".07"/>
+    </pattern>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#A855F7"/>
+      <stop offset=".55" stop-color="#EC4899"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="glowCard" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#A855F7" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#EC4899" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="875" fill="url(#bg)"/>
+  <rect width="1400" height="875" fill="url(#grid)"/>
+  <rect width="1400" height="875" fill="url(#g1)"/>
+  <rect width="1400" height="875" fill="url(#g2)"/>
+  <rect width="1400" height="875" fill="url(#g3)"/>
+
+  <!-- Recommendation dashboard -->
+  <g>
+    <!-- Game tiles grid -->
+    <g transform="translate(180 250)">
+      <rect x="-36" y="-36" width="330" height="470" rx="34" fill="#0F0C27" fill-opacity=".75" stroke="#C4B5FD" stroke-opacity=".22"/>
+
+      <rect x="0" y="0" width="120" height="112" rx="20" fill="#1E1B4B" stroke="#A78BFA" stroke-opacity=".35"/>
+      <path d="M26 70 L52 38 L74 60 L96 44" stroke="#A78BFA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="92" cy="26" r="8" fill="#EC4899" fill-opacity=".7"/>
+
+      <rect x="138" y="0" width="120" height="112" rx="20" fill="url(#glowCard)" stroke="#F472B6" stroke-width="2"/>
+      <circle cx="198" cy="56" r="28" fill="#EC4899" fill-opacity=".35"/>
+      <path d="M186 56 L194 64 L212 46" stroke="#FCE7F3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="250" cy="16" r="12" fill="#F472B6"/>
+
+      <rect x="0" y="130" width="120" height="112" rx="20" fill="#1E1B4B" stroke="#A78BFA" stroke-opacity=".35"/>
+      <rect x="30" y="170" width="60" height="8" rx="4" fill="#A78BFA" fill-opacity=".6"/>
+      <rect x="30" y="190" width="40" height="8" rx="4" fill="#A78BFA" fill-opacity=".35"/>
+
+      <rect x="138" y="130" width="120" height="112" rx="20" fill="#1E1B4B" stroke="#A78BFA" stroke-opacity=".35"/>
+      <circle cx="198" cy="186" r="24" stroke="#C4B5FD" stroke-opacity=".6" stroke-width="6"/>
+      <path d="M198 162 L198 186 L214 196" stroke="#C4B5FD" stroke-width="4" stroke-linecap="round"/>
+
+      <rect x="0" y="260" width="120" height="112" rx="20" fill="#1E1B4B" stroke="#A78BFA" stroke-opacity=".35"/>
+      <path d="M28 330 L48 300 L68 318 L92 284" stroke="#818CF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="138" y="260" width="120" height="112" rx="20" fill="#1E1B4B" stroke="#A78BFA" stroke-opacity=".35"/>
+      <rect x="166" y="292" width="64" height="48" rx="12" fill="#6366F1" fill-opacity=".35"/>
+      <circle cx="184" cy="316" r="7" fill="#C7D2FE"/>
+      <circle cx="212" cy="316" r="7" fill="#C7D2FE"/>
+    </g>
+
+    <!-- Ranking panel -->
+    <g transform="translate(620 250)">
+      <rect width="600" height="400" rx="34" fill="#0F0C27" fill-opacity=".78" stroke="#C4B5FD" stroke-opacity=".22"/>
+      <rect x="44" y="42" width="150" height="12" rx="6" fill="#EDE9FE" fill-opacity=".8"/>
+      <rect x="44" y="66" width="94" height="8" rx="4" fill="#C4B5FD" fill-opacity=".4"/>
+      <rect x="470" y="42" width="86" height="26" rx="13" fill="#A855F7" fill-opacity=".3"/>
+      <rect x="486" y="51" width="54" height="8" rx="4" fill="#E9D5FF"/>
+
+      <!-- Bars -->
+      <g>
+        <rect x="48" y="120" width="20" height="220" rx="10" fill="#1E1B4B"/>
+        <rect x="48" y="210" width="20" height="130" rx="10" fill="url(#barGrad)"/>
+        <rect x="102" y="120" width="20" height="220" rx="10" fill="#1E1B4B"/>
+        <rect x="102" y="170" width="20" height="170" rx="10" fill="url(#barGrad)"/>
+        <rect x="156" y="120" width="20" height="220" rx="10" fill="#1E1B4B"/>
+        <rect x="156" y="148" width="20" height="192" rx="10" fill="url(#barGrad)"/>
+        <rect x="210" y="120" width="20" height="220" rx="10" fill="#1E1B4B"/>
+        <rect x="210" y="196" width="20" height="144" rx="14" fill="url(#barGrad)"/>
+        <rect x="264" y="120" width="20" height="220" rx="10" fill="#1E1B4B"/>
+        <rect x="264" y="180" width="20" height="160" rx="10" fill="url(#barGrad)"/>
+      </g>
+
+      <!-- Recommended match rows -->
+      <g transform="translate(330 120)">
+        <rect width="222" height="58" rx="18" fill="#A855F7" fill-opacity=".22" stroke="#F0ABFC" stroke-opacity=".45"/>
+        <circle cx="32" cy="29" r="14" fill="url(#accent)"/>
+        <rect x="58" y="19" width="112" height="9" rx="4.5" fill="#F5D0FE" fill-opacity=".85"/>
+        <rect x="58" y="36" width="72" height="7" rx="3.5" fill="#F5D0FE" fill-opacity=".4"/>
+
+        <rect y="72" width="222" height="58" rx="18" fill="#1E1B4B" stroke="#A78BFA" stroke-opacity=".25"/>
+        <circle cx="32" cy="101" r="14" fill="#6366F1" fill-opacity=".7"/>
+        <rect x="58" y="91" width="132" height="9" rx="4.5" fill="#C7D2FE" fill-opacity=".7"/>
+        <rect x="58" y="108" width="84" height="7" rx="3.5" fill="#C7D2FE" fill-opacity=".35"/>
+
+        <rect y="144" width="222" height="58" rx="18" fill="#1E1B4B" stroke="#A78BFA" stroke-opacity=".25"/>
+        <circle cx="32" cy="173" r="14" fill="#EC4899" fill-opacity=".7"/>
+        <rect x="58" y="163" width="102" height="9" rx="4.5" fill="#C7D2FE" fill-opacity=".7"/>
+        <rect x="58" y="180" width="118" height="7" rx="3.5" fill="#C7D2FE" fill-opacity=".35"/>
+
+        <rect y="216" width="222" height="58" rx="18" fill="#1E1B4B" stroke="#A78BFA" stroke-opacity=".25"/>
+        <circle cx="32" cy="245" r="14" fill="#818CF8" fill-opacity=".7"/>
+        <rect x="58" y="235" width="120" height="9" rx="4.5" fill="#C7D2FE" fill-opacity=".7"/>
+        <rect x="58" y="252" width="90" height="7" rx="3.5" fill="#C7D2FE" fill-opacity=".35"/>
+      </g>
+    </g>
+  </g>
+
+</svg>

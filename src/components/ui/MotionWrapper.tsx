@@ -1,7 +1,6 @@
 'use client';
 
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface MotionWrapperProps {
   children: React.ReactNode;
@@ -9,25 +8,60 @@ interface MotionWrapperProps {
   className?: string;
 }
 
+/**
+ * Lightweight scroll-reveal wrapper.
+ * Uses IntersectionObserver + CSS transitions (SSR-safe, no hydration mismatch,
+ * and fully honours prefers-reduced-motion via CSS).
+ */
 export default function MotionWrapper({
   children,
   delay = 0,
   className,
 }: MotionWrapperProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    // Elements already in view — or above the viewport after scroll restoration —
+    // should reveal right away.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 40) {
+      const raf = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: '0px 0px -60px 0px', threshold: 0.01 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 1, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: Math.min(delay, 0.2), ease: [0.16, 1, 0.3, 1] }}
-      className={className}
+    <div
+      ref={ref}
+      className={`reveal ${visible ? 'is-visible' : ''} ${className ?? ''}`.trim()}
+      style={delay ? { transitionDelay: `${Math.min(delay, 0.3)}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
