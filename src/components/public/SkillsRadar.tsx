@@ -11,26 +11,22 @@ interface SkillsRadarProps {
 
 const CATEGORY_META: Record<
   string,
-  { icon: LucideIcon; gradient: string; blurb: string }
+  { icon: LucideIcon; blurb: string }
 > = {
   'Programming Languages': {
     icon: Code2,
-    gradient: 'from-accent to-accent-2',
     blurb: 'Core languages for software & data',
   },
   'Data Analytics & BI': {
     icon: BarChart3,
-    gradient: 'from-accent-3 to-accent',
     blurb: 'Analysis, visualization & reporting',
   },
   'Cloud & Databases': {
     icon: Cloud,
-    gradient: 'from-accent-2 to-accent-3',
     blurb: 'Cloud platforms & data stores',
   },
   'Core CS & Tools': {
     icon: Cpu,
-    gradient: 'from-accent to-accent-3',
     blurb: 'Fundamentals & engineering workflow',
   },
 };
@@ -61,7 +57,6 @@ export default function SkillsRadar({ skills }: SkillsRadarProps) {
           const catSkills = skills.filter((s) => s.category === category);
           const meta = CATEGORY_META[category] ?? {
             icon: Layers,
-            gradient: 'from-accent to-accent-2',
             blurb: 'Tools & technologies',
           };
           const Icon = meta.icon;
@@ -71,9 +66,7 @@ export default function SkillsRadar({ skills }: SkillsRadarProps) {
               <div className="card-premium card-premium-hover p-6 sm:p-7 h-full">
                 <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-hairline">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${meta.gradient} text-white shadow-md`}
-                    >
+                    <span className="icon-chip h-10 w-10">
                       <Icon className="w-[18px] h-[18px]" />
                     </span>
                     <div className="min-w-0">
@@ -83,7 +76,7 @@ export default function SkillsRadar({ skills }: SkillsRadarProps) {
                       <p className="text-xs text-ink-muted leading-relaxed">{meta.blurb}</p>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full border border-hairline px-2.5 py-1 font-mono text-[10px] text-ink-muted">
+                  <span className="shrink-0 rounded-md border border-hairline px-2 py-0.5 font-mono text-[10px] text-ink-muted">
                     {catSkills.length}
                   </span>
                 </div>
@@ -94,7 +87,7 @@ export default function SkillsRadar({ skills }: SkillsRadarProps) {
                     return (
                       <div
                         key={skill.id}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-canvas/60 px-3.5 py-2.5 transition-colors hover:border-[color:var(--accent)]"
+                        className="flex items-center justify-between gap-3 rounded-lg border border-hairline bg-canvas/60 px-3.5 py-2.5 transition-colors hover:border-hairline-strong"
                       >
                         <span className="text-sm font-medium text-ink">{skill.name}</span>
                         <span className="flex shrink-0 items-center gap-2.5">
@@ -105,7 +98,7 @@ export default function SkillsRadar({ skills }: SkillsRadarProps) {
                                 style={{ height: `${6 + i * 4}px` }}
                                 className={`w-[3px] rounded-full ${
                                   i < level.bars
-                                    ? 'bg-gradient-to-t from-accent to-accent-2'
+                                    ? 'bg-accent'
                                     : 'bg-hairline'
                                 }`}
                               />

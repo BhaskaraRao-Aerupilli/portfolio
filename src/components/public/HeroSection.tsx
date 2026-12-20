@@ -131,10 +131,7 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
     <section id="hero" className="relative overflow-hidden border-b border-hairline">
       {/* Ambient backdrop */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute inset-0 bg-grid mask-fade-b" />
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 h-[560px] w-[980px] max-w-[140vw] rounded-full bg-gradient-to-r from-accent/25 via-accent-2/20 to-accent-3/20 blur-3xl opacity-70 dark:opacity-50" />
-        <div className="absolute top-28 -left-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl animate-float" />
-        <div className="absolute bottom-8 -right-16 h-80 w-80 rounded-full bg-accent-2/20 blur-3xl animate-float-delayed" />
+        <div className="absolute inset-0 bg-grid mask-fade-b opacity-70" />
       </div>
 
       <div className="relative max-w-editorial mx-auto px-6 pt-14 pb-16 md:pt-20 md:pb-20 lg:pt-24 lg:pb-24">
@@ -143,11 +140,8 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
           <div className="lg:col-span-7">
             <MotionWrapper>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3 mb-7">
-                <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-ink-secondary backdrop-blur">
-                  <span className="relative flex h-2 w-2" aria-hidden="true">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                  </span>
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
                   {data.badge}
                 </span>
                 {settings.location && (
@@ -160,7 +154,7 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
             </MotionWrapper>
 
             <MotionWrapper delay={0.05}>
-              <h1 className="font-display font-bold tracking-[-0.04em] leading-[1.04] mb-6 text-4xl sm:text-5xl md:text-6xl xl:text-[4.15rem] text-gradient">
+              <h1 className="font-display font-bold tracking-[-0.04em] leading-[1.04] mb-6 text-4xl sm:text-5xl md:text-6xl xl:text-[4.15rem] text-ink">
                 <span className="block">{nameParts[0]}</span>
                 {nameParts.length > 1 && (
                   <span className="block">{nameParts.slice(1).join(' ')}</span>
@@ -204,7 +198,7 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="GitHub Profile"
-                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-surface/70 text-ink-secondary transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-transparent text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
                     >
                       <Github className="w-4 h-4" />
                     </a>
@@ -215,7 +209,7 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn Profile"
-                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-surface/70 text-ink-secondary transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-transparent text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
                     >
                       <Linkedin className="w-4 h-4" />
                     </a>
@@ -226,7 +220,7 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Download Resume"
-                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-surface/70 text-ink-secondary transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-transparent text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
                     >
                       <FileText className="w-4 h-4" />
                     </a>
@@ -257,39 +251,19 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
           {/* Right: profile composition */}
           <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
             <MotionWrapper delay={0.15} className="relative w-full max-w-[380px]">
-              <div
-                className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-tr from-accent/30 via-accent-2/20 to-accent-3/25 blur-3xl"
-                aria-hidden="true"
-              />
-
-              <div className="relative overflow-hidden rounded-[26px] border border-hairline bg-surface p-6 pt-12 pb-12 shadow-[0_30px_80px_-30px_rgba(20,30,80,0.45)]">
-                <div
-                  className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full bg-accent/20 blur-3xl"
-                  aria-hidden="true"
-                />
-                <div
-                  className="pointer-events-none absolute -top-16 -left-16 h-48 w-48 rounded-full bg-accent-2/15 blur-3xl"
-                  aria-hidden="true"
-                />
-                <div
-                  className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-accent-3/10 blur-3xl"
-                  aria-hidden="true"
-                />
-
+              <div className="relative overflow-hidden rounded-2xl border border-hairline bg-surface p-6 pt-12 pb-12 shadow-[var(--shadow-card)]">
                 <div className="relative">
                   <div className="flex items-start justify-between gap-3">
                     <div className="relative">
-                      <div className="h-[76px] w-[76px] rounded-2xl bg-gradient-to-br from-accent via-[#6657ff] to-accent-2 p-[2px] shadow-lg">
-                        <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-surface font-display text-2xl font-bold text-ink">
-                          {initials}
-                        </div>
+                      <div className="flex h-[72px] w-[72px] items-center justify-center rounded-xl border border-hairline bg-surface-secondary font-display text-2xl font-bold text-ink">
+                        {initials}
                       </div>
                       <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-surface bg-emerald-500">
                         <span className="h-2 w-2 rounded-full bg-white" />
                       </span>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface/80 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-muted">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-surface px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-muted">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                       Open to work
                     </span>
@@ -313,7 +287,7 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
                     {coreStack.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-lg border border-hairline bg-surface-secondary/70 px-2.5 py-1 text-[11px] font-mono text-ink-secondary"
+                        className="rounded-md border border-hairline bg-surface-secondary/70 px-2.5 py-1 text-[11px] font-mono text-ink-secondary"
                       >
                         {skill}
                       </span>
@@ -347,7 +321,7 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
 
                   <Link
                     href="#contact"
-                    className="group mt-6 flex w-full items-center justify-between rounded-xl border border-hairline bg-surface-secondary/60 px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                    className="group mt-6 flex w-full items-center justify-between rounded-lg border border-hairline bg-surface-secondary/60 px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-hairline-strong"
                   >
                     <span>Let&apos;s work together</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -356,8 +330,8 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
               </div>
 
               {/* Floating badges — positioned over the card's top/bottom padding only */}
-              <div className="hidden sm:flex absolute -top-5 right-2 lg:-right-5 z-10 items-center gap-3 rounded-2xl border border-hairline bg-surface px-3.5 py-3 shadow-xl animate-float">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-2 text-white">
+              <div className="hidden sm:flex absolute -top-5 right-2 lg:-right-5 z-10 items-center gap-3 rounded-xl border border-hairline bg-surface px-3.5 py-3 shadow-[var(--shadow-card-hover)]">
+                <span className="icon-chip h-9 w-9">
                   <Cloud className="w-4 h-4" />
                 </span>
                 <span>
@@ -366,8 +340,8 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
                 </span>
               </div>
 
-              <div className="hidden sm:flex absolute -bottom-6 left-2 lg:-left-6 z-10 items-center gap-3 rounded-2xl border border-hairline bg-surface px-3.5 py-3 shadow-xl animate-float-delayed">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-3 to-accent text-white">
+              <div className="hidden sm:flex absolute -bottom-6 left-2 lg:-left-6 z-10 items-center gap-3 rounded-xl border border-hairline bg-surface px-3.5 py-3 shadow-[var(--shadow-card-hover)]">
+                <span className="icon-chip h-9 w-9">
                   <Code2 className="w-4 h-4" />
                 </span>
                 <span>
@@ -384,7 +358,7 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
 
       {/* Tech marquee */}
       <div className="relative border-t border-hairline bg-surface/40 py-4 overflow-hidden">
-        <div className="mask-x flex w-max animate-marquee hover:[animation-play-state:paused]">
+        <div className="marquee-track mask-x flex w-max">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center" aria-hidden={dup === 1}>
               {techList.map((tech) => (
@@ -393,7 +367,7 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
                   className="flex items-center gap-8 pr-8 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted whitespace-nowrap"
                 >
                   <span>{tech}</span>
-                  <span className="h-1 w-1 rounded-full bg-accent/60" aria-hidden="true" />
+                  <span className="h-1 w-1 rounded-full bg-ink-muted/50" aria-hidden="true" />
                 </span>
               ))}
             </div>

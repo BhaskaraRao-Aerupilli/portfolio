@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Github, ExternalLink, Sparkles, FolderOpen } from 'lucide-react';
+import { ArrowUpRight, Github, ExternalLink, FolderOpen } from 'lucide-react';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Badge from '@/components/ui/Badge';
 import MotionWrapper from '@/components/ui/MotionWrapper';
@@ -44,10 +44,10 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium border transition-all duration-200 ${
+                className={`rounded-md px-3.5 py-1.5 text-xs font-medium border transition-colors duration-150 ${
                   isActive
-                    ? 'border-transparent bg-gradient-to-r from-accent to-accent-2 text-white shadow-[0_8px_20px_-8px_rgba(79,107,255,0.75)]'
-                    : 'border-hairline bg-surface/70 text-ink-secondary hover:border-[color:var(--accent)] hover:text-ink'
+                    ? 'border-ink bg-ink text-canvas'
+                    : 'border-hairline bg-transparent text-ink-secondary hover:border-hairline-strong hover:text-ink'
                 }`}
               >
                 {cat}
@@ -100,20 +100,15 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
                           : '(max-width: 768px) 100vw, 50vw'
                       }
                     />
-                    <span
-                      className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/0 to-black/5 pointer-events-none"
-                      aria-hidden="true"
-                    />
-
                     <div className="absolute left-4 top-4 flex items-center gap-2">
-                      <span className="inline-flex items-center rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-mono text-white backdrop-blur-md">
+                      <span className="inline-flex items-center rounded-md border border-white/15 bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
                         {project.category}
                       </span>
                     </div>
 
                     {project.isFeatured && (
-                      <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1 text-[11px] font-mono text-white backdrop-blur-md">
-                        <Sparkles className="w-3 h-3" />
+                      <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-black/50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90">
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
                         Featured
                       </span>
                     )}
@@ -167,7 +162,7 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${project.title} GitHub repository`}
-                            className="flex h-8 w-8 items-center justify-center rounded-full border border-hairline text-ink-muted hover:text-ink hover:border-[color:var(--accent)] transition-colors"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline text-ink-muted hover:border-hairline-strong hover:text-ink transition-colors"
                           >
                             <Github className="w-3.5 h-3.5" />
                           </a>
@@ -178,7 +173,7 @@ export default function ProjectsGrid({ projects }: ProjectsGridProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`${project.title} live demo`}
-                            className="flex h-8 w-8 items-center justify-center rounded-full border border-hairline text-ink-muted hover:text-ink hover:border-[color:var(--accent)] transition-colors"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline text-ink-muted hover:border-hairline-strong hover:text-ink transition-colors"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>

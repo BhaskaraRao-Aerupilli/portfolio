@@ -25,8 +25,8 @@ interface ProjectDetailViewProps {
 
 function SectionLabel({ index, children }: { index: string; children: React.ReactNode }) {
   return (
-    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent font-medium mb-3">
-      {index} / {children}
+    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted font-medium mb-3">
+      <span className="text-accent">{index}</span> / {children}
     </p>
   );
 }
@@ -43,8 +43,7 @@ export default function ProjectDetailView({
     <article className="relative overflow-hidden">
       {/* Ambient backdrop */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px]" aria-hidden="true">
-        <div className="absolute inset-0 bg-grid mask-fade-b" />
-        <div className="absolute -top-36 left-1/2 -translate-x-1/2 h-[440px] w-[860px] max-w-[130vw] rounded-full bg-gradient-to-r from-accent/20 via-accent-2/15 to-accent-3/15 blur-3xl" />
+        <div className="absolute inset-0 bg-grid mask-fade-b opacity-70" />
       </div>
 
       <div className="relative max-w-5xl mx-auto px-6 py-10 md:py-16">
@@ -69,7 +68,7 @@ export default function ProjectDetailView({
         <header className="mb-10">
           <div className="flex flex-wrap items-center gap-2.5 mb-5">
             <span className="eyebrow-pill">
-              <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-accent-2" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               {project.category}
             </span>
             {project.status === 'DRAFT' && <Badge variant="outline">Draft</Badge>}
@@ -123,7 +122,7 @@ export default function ProjectDetailView({
 
         {/* Cover */}
         <MotionWrapper>
-          <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden bg-surface-secondary border border-hairline mb-16 shadow-[0_40px_90px_-40px_rgba(20,30,80,0.55)]">
+          <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-surface-secondary border border-hairline mb-16 shadow-[var(--shadow-card)]">
             {project.coverMediaType === 'video' ? (
               <video
                 src={project.coverMediaUrl}
@@ -163,7 +162,7 @@ export default function ProjectDetailView({
                 {project.problemStatement && (
                   <div className="card-premium p-6 sm:p-7">
                     <div className="flex items-center gap-3 mb-4">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-2 to-accent text-white shadow-md">
+                      <span className="icon-chip h-9 w-9">
                         <Target className="w-4 h-4" />
                       </span>
                       <h2 className="font-display text-base font-semibold text-ink">
@@ -179,7 +178,7 @@ export default function ProjectDetailView({
                 {project.solution && (
                   <div className="card-premium p-6 sm:p-7">
                     <div className="flex items-center gap-3 mb-4">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-3 text-white shadow-md">
+                      <span className="icon-chip h-9 w-9">
                         <Lightbulb className="w-4 h-4" />
                       </span>
                       <h2 className="font-display text-base font-semibold text-ink">
@@ -201,7 +200,7 @@ export default function ProjectDetailView({
               <SectionLabel index="03">System Architecture</SectionLabel>
               <div className="card-premium p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-2 text-white shadow-md">
+                  <span className="icon-chip h-9 w-9">
                     <Layers className="w-4 h-4" />
                   </span>
                   <h2 className="font-display text-base font-semibold text-ink">
@@ -225,7 +224,7 @@ export default function ProjectDetailView({
                     key={i}
                     className="card-premium p-4 flex items-start gap-3 text-sm text-ink-secondary"
                   >
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-hairline bg-surface-secondary text-ink-secondary">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                     </span>
                     <span className="leading-relaxed">{feat}</span>
@@ -274,7 +273,7 @@ export default function ProjectDetailView({
                 {project.challenges && (
                   <div className="card-premium p-6 sm:p-7">
                     <div className="flex items-center gap-3 mb-4">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-3 to-accent-2 text-white shadow-md">
+                      <span className="icon-chip h-9 w-9">
                         <AlertTriangle className="w-4 h-4" />
                       </span>
                       <h2 className="font-display text-base font-semibold text-ink">
@@ -290,7 +289,7 @@ export default function ProjectDetailView({
                 {project.contribution && (
                   <div className="card-premium p-6 sm:p-7">
                     <div className="flex items-center gap-3 mb-4">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-2 to-accent text-white shadow-md">
+                      <span className="icon-chip h-9 w-9">
                         <UserCheck className="w-4 h-4" />
                       </span>
                       <h2 className="font-display text-base font-semibold text-ink">
@@ -309,31 +308,25 @@ export default function ProjectDetailView({
 
         {/* CTA */}
         <MotionWrapper>
-          <div className="mt-16 relative overflow-hidden rounded-3xl border border-hairline bg-gradient-to-br from-accent/15 via-accent-2/10 to-accent-3/10 p-8 sm:p-10 text-center">
-            <div
-              className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-accent/25 blur-3xl"
-              aria-hidden="true"
-            />
-            <div className="relative">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent mb-3">
-                Next Step
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-3">
-                Interested in working together?
-              </h2>
-              <p className="text-sm text-ink-secondary max-w-lg mx-auto mb-7 leading-relaxed">
-                I&apos;m open to data engineering and software roles, as well as technical collaborations.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <Link href="/#contact" className="btn btn-primary px-6 py-3">
-                  <span>Get in Touch</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-                <Link href="/#projects" className="btn btn-secondary px-6 py-3">
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>All Projects</span>
-                </Link>
-              </div>
+          <div className="card-premium mt-16 p-8 sm:p-10 text-center">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent mb-3">
+              Next Step
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-3">
+              Interested in working together?
+            </h2>
+            <p className="text-sm text-ink-secondary max-w-lg mx-auto mb-7 leading-relaxed">
+              I&apos;m open to data engineering and software roles, as well as technical collaborations.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link href="/#contact" className="btn btn-primary px-5 py-2.5">
+                <span>Get in Touch</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link href="/#projects" className="btn btn-secondary px-5 py-2.5">
+                <ArrowLeft className="w-4 h-4" />
+                <span>All Projects</span>
+              </Link>
             </div>
           </div>
         </MotionWrapper>

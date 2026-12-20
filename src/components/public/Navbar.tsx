@@ -76,10 +76,10 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
         isScrolled
-          ? 'glass-strong border-b border-hairline shadow-[0_12px_40px_-24px_rgba(0,0,0,0.45)]'
-          : 'border-b border-transparent bg-canvas/70 backdrop-blur-md'
+          ? 'border-b border-hairline bg-surface/95 backdrop-blur-md'
+          : 'border-b border-hairline bg-canvas/85 backdrop-blur-md'
       }`}
     >
       <div className="max-w-editorial mx-auto px-6 h-[72px] flex items-center justify-between gap-3">
@@ -88,7 +88,7 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
           className="group flex items-center gap-2.5 min-w-0"
           aria-label={`${authorName} — Home`}
         >
-          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent via-[#6657ff] to-accent-2 text-[12px] font-bold tracking-tight text-white font-display shadow-[0_8px_24px_-8px_rgba(79,107,255,0.8)] transition-transform duration-300 group-hover:scale-105">
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink text-[12px] font-bold tracking-tight text-canvas font-display">
             {initials}
           </span>
           <span className="hidden sm:inline xl:hidden whitespace-nowrap font-display text-[15px] font-semibold tracking-tight text-ink">
@@ -99,20 +99,26 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-0.5 rounded-full border border-hairline bg-surface/50 p-1 backdrop-blur-md">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-0.5">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
               <Link
                 key={link.id}
                 href={link.href}
-                className={`px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-colors ${
+                className={`relative px-3 py-2 text-[13px] whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'text-ink font-medium bg-surface shadow-sm'
+                    ? 'text-ink font-medium'
                     : 'text-ink-secondary hover:text-ink'
                 }`}
               >
                 {link.name}
+                {isActive && (
+                  <span
+                    className="absolute inset-x-3 bottom-0.5 h-px bg-ink"
+                    aria-hidden="true"
+                  />
+                )}
               </Link>
             );
           })}
@@ -123,7 +129,7 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle color theme"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface/70 text-ink-secondary hover:text-accent hover:border-accent transition-colors"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-transparent text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
           >
             {mounted ? (
               resolvedTheme === 'dark' ? (
@@ -141,7 +147,7 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
               href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary hidden sm:inline-flex px-4 py-2 text-xs"
+              className="btn btn-primary hidden sm:inline-flex px-3.5 py-1.5 text-xs"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -151,7 +157,7 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface/70 text-ink-secondary hover:text-ink transition-colors"
+            className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-transparent text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav"
@@ -164,15 +170,15 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
       {/* Scroll progress indicator */}
       <div className="absolute inset-x-0 bottom-0 h-[2px] overflow-hidden" aria-hidden="true">
         <div
-          className="h-full origin-left bg-gradient-to-r from-accent via-accent-2 to-accent-3 transition-transform duration-150 ease-out"
+          className="h-full origin-left bg-accent transition-transform duration-150 ease-out"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>
 
       {mobileMenuOpen && (
         <div id="mobile-nav" className="lg:hidden absolute inset-x-0 top-full px-4 pt-2 pb-4">
-          <div className="bg-surface rounded-2xl border border-hairline shadow-2xl p-3 max-h-[calc(100vh-6rem)] overflow-y-auto">
-            <nav aria-label="Mobile" className="space-y-1">
+          <div className="bg-surface rounded-xl border border-hairline shadow-[var(--shadow-card-hover)] p-2 max-h-[calc(100vh-6rem)] overflow-y-auto">
+            <nav aria-label="Mobile" className="space-y-0.5">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -180,10 +186,10 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
                     key={link.id}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-4 py-3 rounded-xl text-[15px] font-medium transition-colors ${
+                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-[15px] font-medium transition-colors ${
                       isActive
-                        ? 'bg-accent-soft text-accent'
-                        : 'text-ink-secondary hover:bg-surface-secondary hover:text-ink'
+                        ? 'bg-surface-secondary text-ink'
+                        : 'text-ink-secondary hover:bg-surface-secondary/70 hover:text-ink'
                     }`}
                   >
                     <span>{link.name}</span>
@@ -200,7 +206,7 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="btn btn-primary w-full mt-3"
+                className="btn btn-primary w-full mt-2"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Resume</span>

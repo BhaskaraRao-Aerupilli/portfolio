@@ -35,18 +35,13 @@ export default function Footer({ settings }: FooterProps) {
     .toUpperCase();
 
   return (
-    <footer className="relative overflow-hidden border-t border-hairline bg-surface">
-      <div
-        className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-64 w-[640px] max-w-full rounded-full bg-accent/10 blur-3xl"
-        aria-hidden="true"
-      />
-
-      <div className="relative max-w-editorial mx-auto px-6 py-14 md:py-16">
+    <footer className="border-t border-hairline bg-surface">
+      <div className="max-w-editorial mx-auto px-6 py-14 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
           {/* Brand */}
           <div className="md:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-accent via-[#6657ff] to-accent-2 font-display text-xs font-bold text-white shadow-[0_10px_26px_-10px_rgba(79,107,255,0.85)]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-ink font-display text-xs font-bold text-canvas">
                 {initials}
               </span>
               <span className="font-display text-base font-semibold tracking-tight text-ink">
@@ -64,7 +59,7 @@ export default function Footer({ settings }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-hairline text-ink-secondary transition-colors hover:border-[color:var(--accent)] hover:text-accent"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
                 >
                   <Github className="w-4 h-4" />
                 </a>
@@ -75,7 +70,7 @@ export default function Footer({ settings }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-hairline text-ink-secondary transition-colors hover:border-[color:var(--accent)] hover:text-accent"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
@@ -83,7 +78,7 @@ export default function Footer({ settings }: FooterProps) {
               <a
                 href={`mailto:${settings.email}`}
                 aria-label="Email"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-hairline text-ink-secondary transition-colors hover:border-[color:var(--accent)] hover:text-accent"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -118,11 +113,11 @@ export default function Footer({ settings }: FooterProps) {
               href={`mailto:${settings.email}`}
               className="flex w-fit max-w-full items-start gap-2.5 text-[13px] sm:text-sm text-ink-secondary hover:text-accent transition-colors break-words"
             >
-              <Mail className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+              <Mail className="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
               <span>{settings.email}</span>
             </a>
             <p className="mt-3 flex items-start gap-2.5 text-sm text-ink-secondary">
-              <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
               <span>{settings.location}</span>
             </p>
 
@@ -132,7 +127,7 @@ export default function Footer({ settings }: FooterProps) {
                   href={settings.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-secondary px-4 py-2 text-xs"
+                  className="btn btn-secondary px-3.5 py-2 text-xs"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Resume</span>
@@ -148,8 +143,8 @@ export default function Footer({ settings }: FooterProps) {
           </p>
           <div className="flex items-center gap-5 text-xs text-ink-muted">
             <a
-              href="#"
-              className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+              href="#top"
+              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 -mx-2 transition-colors hover:bg-surface-secondary hover:text-ink"
             >
               <ArrowUp className="w-3.5 h-3.5" />
               <span>Back to top</span>

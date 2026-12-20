@@ -23,19 +23,16 @@ const FOCUS_AREAS = [
     title: 'Data Engineering',
     description: 'SQL pipelines, ETL workflows & cloud data architecture',
     icon: Database,
-    gradient: 'from-accent to-accent-3',
   },
   {
     title: 'Machine Learning & AI',
     description: 'LLM agents, recommendation systems & applied ML',
     icon: Cpu,
-    gradient: 'from-accent-2 to-accent',
   },
   {
     title: 'Full-Stack Engineering',
     description: 'Django, MERN & Next.js production applications',
     icon: Layers,
-    gradient: 'from-accent-3 to-accent-2',
   },
 ];
 
@@ -79,7 +76,7 @@ export default function AboutSection({ settings }: AboutSectionProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {highlights.map((item, idx) => (
               <MotionWrapper key={idx} delay={idx * 0.04}>
-                <div className="flex items-start gap-3 rounded-2xl border border-hairline bg-surface/60 p-4 h-full backdrop-blur-sm">
+                <div className="flex items-start gap-3 rounded-xl border border-hairline bg-surface p-4 h-full">
                   <CheckCircle2 className="w-[18px] h-[18px] text-accent shrink-0 mt-0.5" />
                   <span className="text-sm text-ink-secondary leading-relaxed">{item}</span>
                 </div>
@@ -93,10 +90,8 @@ export default function AboutSection({ settings }: AboutSectionProps) {
           <MotionWrapper delay={0.05}>
             <div className="card-premium p-6 sm:p-7">
               <div className="flex items-center gap-4">
-                <div className="h-14 w-14 shrink-0 rounded-2xl bg-gradient-to-br from-accent via-[#6657ff] to-accent-2 p-[2px]">
-                  <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-surface font-display text-lg font-bold text-ink">
-                    {initials}
-                  </div>
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-hairline bg-surface-secondary font-display text-lg font-bold text-ink">
+                  {initials}
                 </div>
                 <div className="min-w-0">
                   <p className="font-display text-base font-semibold tracking-tight text-ink truncate">
@@ -168,10 +163,8 @@ export default function AboutSection({ settings }: AboutSectionProps) {
                   const Icon = area.icon;
                   return (
                     <div key={area.title} className="flex items-center gap-3.5">
-                      <span
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${area.gradient} text-white shadow-md`}
-                      >
-                        <Icon className="w-[18px] h-[18px]" />
+                      <span className="icon-chip h-9 w-9">
+                        <Icon className="w-4 h-4" />
                       </span>
                       <div>
                         <p className="text-sm font-medium text-ink">{area.title}</p>
@@ -186,8 +179,8 @@ export default function AboutSection({ settings }: AboutSectionProps) {
 
           <MotionWrapper delay={0.15}>
             <div className="card-premium p-6 flex items-center gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-2 text-white shadow-md">
-                <GraduationCap className="w-5 h-5" />
+              <span className="icon-chip h-11 w-11">
+                <GraduationCap className="w-[18px] h-[18px]" />
               </span>
               <div>
                 <p className="text-sm font-semibold text-ink">

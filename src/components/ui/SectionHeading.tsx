@@ -26,7 +26,7 @@ export default function SectionHeading({
     >
       <div className={cn('mb-4 flex', align === 'center' && 'justify-center')}>
         <span className="eyebrow-pill">
-          <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-accent-2" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           {eyebrow}
         </span>
       </div>

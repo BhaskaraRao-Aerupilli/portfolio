@@ -55,10 +55,10 @@ export default function CertificatesSection({ certificates }: CertificatesSectio
                 key={cat}
                 type="button"
                 onClick={() => handleCategoryChange(cat)}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium border transition-all duration-200 ${
+                className={`rounded-md px-3.5 py-1.5 text-xs font-medium border transition-colors duration-150 ${
                   isActive
-                    ? 'border-transparent bg-gradient-to-r from-accent to-accent-2 text-white shadow-[0_8px_20px_-8px_rgba(79,107,255,0.75)]'
-                    : 'border-hairline bg-surface/70 text-ink-secondary hover:border-[color:var(--accent)] hover:text-ink'
+                    ? 'border-ink bg-ink text-canvas'
+                    : 'border-hairline bg-transparent text-ink-secondary hover:border-hairline-strong hover:text-ink'
                 }`}
               >
                 {cat}
@@ -99,7 +99,7 @@ export default function CertificatesSection({ certificates }: CertificatesSectio
                       className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.03]"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                     />
-                    <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg bg-black/60 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                       <Maximize2 className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -157,7 +157,7 @@ export default function CertificatesSection({ certificates }: CertificatesSectio
                 onClick={() =>
                   setVisibleCount((prev) => (prev >= filtered.length ? INITIAL_VISIBLE : filtered.length))
                 }
-                className="btn btn-secondary px-6"
+                className="btn btn-secondary px-5"
               >
                 {visibleCount < filtered.length
                   ? `Show all ${filtered.length} certifications`

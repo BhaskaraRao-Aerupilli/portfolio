@@ -1,91 +1,87 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 875" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="875" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#070D24"/>
-      <stop offset="1" stop-color="#0D1D3F"/>
-    </linearGradient>
-    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 200) rotate(48) scale(560 480)">
-      <stop stop-color="#3B82F6" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1090 650) rotate(-40) scale(520 440)">
-      <stop stop-color="#22D3EE" stop-opacity=".42"/>
-      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
-    </radialGradient>
     <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M56 0H0V56" stroke="#BFDBFE" stroke-opacity=".07"/>
+      <path d="M56 0H0V56" stroke="#8EA3BD" stroke-opacity=".06"/>
     </pattern>
-    <linearGradient id="screen" x1="420" y1="210" x2="980" y2="660" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1E3A8A" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#0E7490" stop-opacity=".25"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#60A5FA"/>
-      <stop offset="1" stop-color="#22D3EE"/>
-    </linearGradient>
-    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
-      <stop stop-color="#3B82F6"/>
-      <stop offset="1" stop-color="#22D3EE"/>
-    </linearGradient>
   </defs>
 
-  <rect width="1400" height="875" fill="url(#bg)"/>
+  <rect width="1400" height="875" fill="#0F1620"/>
   <rect width="1400" height="875" fill="url(#grid)"/>
-  <rect width="1400" height="875" fill="url(#g1)"/>
-  <rect width="1400" height="875" fill="url(#g2)"/>
 
-  <!-- Interview screen -->
-  <g>
-    <rect x="420" y="210" width="560" height="440" rx="36" fill="url(#screen)" stroke="#93C5FD" stroke-opacity=".45" stroke-width="1.5"/>
+  <!-- App window -->
+  <rect x="200" y="150" width="1000" height="575" rx="28" fill="#131C29" stroke="#2B3A4F" stroke-width="1.5"/>
+  <circle cx="238" cy="188" r="5" fill="#3B4C63"/>
+  <circle cx="256" cy="188" r="5" fill="#3B4C63"/>
+  <circle cx="274" cy="188" r="5" fill="#3B4C63"/>
+  <rect x="1110" y="178" width="58" height="20" rx="10" fill="#1D2B42"/>
+  <path d="M200 218 H1200" stroke="#24344A" stroke-width="1.5"/>
 
-    <!-- Candidate frame -->
-    <rect x="474" y="286" width="232" height="232" rx="28" fill="#0B1838" stroke="#60A5FA" stroke-opacity=".45"/>
-    <circle cx="590" cy="382" r="46" fill="#1D4ED8" fill-opacity=".55" stroke="#93C5FD" stroke-width="1.5"/>
-    <path d="M514 488 C530 440 650 440 666 488" fill="#1D4ED8" fill-opacity=".4" stroke="#93C5FD" stroke-width="1.5"/>
-    <!-- Face mesh points -->
-    <g fill="#22D3EE">
-      <circle cx="572" cy="372" r="4"/>
-      <circle cx="608" cy="372" r="4"/>
-      <circle cx="590" cy="392" r="3"/>
-      <circle cx="578" cy="406" r="3"/>
-      <circle cx="602" cy="406" r="3"/>
-    </g>
-    <rect x="474" y="286" width="86" height="26" rx="13" fill="#0E7490" fill-opacity=".8"/>
-    <circle cx="492" cy="299" r="4" fill="#F87171"/>
-    <text x="504" y="303" fill="#E0F2FE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">LIVE</text>
+  <!-- Video tile -->
+  <rect x="236" y="246" width="428" height="342" rx="20" fill="#0F1724" stroke="#2B3A4F" stroke-width="1.5"/>
+  <circle cx="450" cy="388" r="46" fill="#1E2C44" stroke="#6B9BFF" stroke-width="1.5"/>
+  <path d="M370 518 C380 460 520 460 530 518 Z" fill="#1E2C44" stroke="#6B9BFF" stroke-width="1.5"/>
+  <path d="M346 356 V326 H376 M524 356 V326 H554 M346 478 V508 H376 M572 478 V508 H542" stroke="#6B9BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <!-- Question / answer panel -->
-    <rect x="740" y="286" width="194" height="106" rx="22" fill="#0B1838" stroke="#60A5FA" stroke-opacity=".35"/>
-    <rect x="762" y="310" width="96" height="10" rx="5" fill="#93C5FD" fill-opacity=".8"/>
-    <rect x="762" y="332" width="146" height="7" rx="3.5" fill="#93C5FD" fill-opacity=".35"/>
-    <rect x="762" y="350" width="118" height="7" rx="3.5" fill="#93C5FD" fill-opacity=".35"/>
-    <rect x="762" y="368" width="132" height="7" rx="3.5" fill="#93C5FD" fill-opacity=".35"/>
+  <rect x="262" y="532" width="102" height="30" rx="15" fill="#1D2B42" stroke="#33465E"/>
+  <circle cx="280" cy="547" r="4.5" fill="#E3B341"/>
+  <rect x="292" y="543" width="54" height="8" rx="4" fill="#DCE6F2" fill-opacity=".7"/>
 
-    <!-- Voice waveform -->
-    <rect x="740" y="414" width="194" height="104" rx="22" fill="#0B1838" stroke="#22D3EE" stroke-opacity=".35"/>
-    <g fill="url(#bar)">
-      <rect x="762" y="460" width="6" height="18" rx="3"/>
-      <rect x="777" y="448" width="6" height="42" rx="3"/>
-      <rect x="792" y="438" width="6" height="62" rx="3"/>
-      <rect x="807" y="452" width="6" height="34" rx="3"/>
-      <rect x="822" y="442" width="6" height="54" rx="3"/>
-      <rect x="837" y="456" width="6" height="26" rx="3"/>
-      <rect x="852" y="444" width="6" height="50" rx="3"/>
-      <rect x="867" y="450" width="6" height="38" rx="3"/>
-      <rect x="882" y="460" width="6" height="18" rx="3"/>
-      <rect x="897" y="454" width="6" height="30" rx="3"/>
-    </g>
+  <!-- Question card -->
+  <rect x="692" y="246" width="460" height="162" rx="18" fill="#16202E" stroke="#24344A" stroke-width="1.5"/>
+  <rect x="720" y="272" width="86" height="22" rx="11" fill="#1D2B42"/>
+  <circle cx="734" cy="283" r="4" fill="#6B9BFF"/>
+  <rect x="746" y="280" width="44" height="6" rx="3" fill="#9DB4D6"/>
+  <rect x="720" y="312" width="290" height="12" rx="6" fill="#DCE6F2" fill-opacity=".78"/>
+  <rect x="720" y="336" width="372" height="10" rx="5" fill="#8EA3BD" fill-opacity=".4"/>
+  <rect x="720" y="356" width="246" height="10" rx="5" fill="#8EA3BD" fill-opacity=".4"/>
 
-    <!-- Score ring -->
-    <g transform="translate(833 650)">
-      <rect x="-330" y="-20" width="660" height="50" rx="25" fill="#0B1838" stroke="#93C5FD" stroke-opacity=".28"/>
-      <circle cx="-300" cy="5" r="8" fill="url(#accent)"/>
-      <rect x="-280" y="-1" width="150" height="10" rx="5" fill="#BFDBFE" fill-opacity=".6"/>
-      <rect x="40" y="-1" width="96" height="10" rx="5" fill="#93C5FD" fill-opacity=".32"/>
-      <rect x="160" y="-6" width="150" height="20" rx="10" fill="#1D4ED8" fill-opacity=".5"/>
-      <rect x="176" y="0" width="84" height="8" rx="4" fill="#93C5FD"/>
-      <rect x="270" y="0" width="24" height="8" rx="4" fill="#22D3EE"/>
-    </g>
+  <!-- Answer audio card -->
+  <rect x="692" y="426" width="460" height="162" rx="18" fill="#16202E" stroke="#24344A" stroke-width="1.5"/>
+  <g fill="#6B9BFF">
+    <rect x="726" y="499" width="8" height="16" rx="4"/>
+    <rect x="748" y="486" width="8" height="42" rx="4"/>
+    <rect x="770" y="470" width="8" height="74" rx="4"/>
+    <rect x="792" y="492" width="8" height="30" rx="4"/>
+    <rect x="814" y="458" width="8" height="98" rx="4"/>
+    <rect x="836" y="480" width="8" height="54" rx="4"/>
+    <rect x="858" y="446" width="8" height="122" rx="4"/>
+    <rect x="880" y="476" width="8" height="62" rx="4"/>
   </g>
+  <g fill="#4FD1C5">
+    <rect x="902" y="490" width="8" height="34" rx="4"/>
+    <rect x="924" y="464" width="8" height="86" rx="4"/>
+    <rect x="946" y="482" width="8" height="50" rx="4"/>
+    <rect x="968" y="470" width="8" height="74" rx="4"/>
+    <rect x="990" y="496" width="8" height="22" rx="4"/>
+  </g>
+  <rect x="1026" y="456" width="98" height="102" rx="14" fill="#101824" stroke="#24344A"/>
+  <circle cx="1075" cy="492" r="15" stroke="#6B9BFF" stroke-width="2.5"/>
+  <path d="M1075 477 A15 15 0 0 1 1090 492" stroke="#E3B341" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="1051" y="522" width="48" height="8" rx="4" fill="#DCE6F2" fill-opacity=".65"/>
 
+  <!-- Bottom metric cards -->
+  <g>
+    <rect x="236" y="616" width="324" height="78" rx="16" fill="#16202E" stroke="#24344A" stroke-width="1.5"/>
+    <circle cx="272" cy="652" r="16" fill="#1D2B42" stroke="#6B9BFF" stroke-width="1.5"/>
+    <path d="M265 652 L270 657 L280 647" stroke="#6B9BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="302" y="642" width="96" height="9" rx="4.5" fill="#DCE6F2" fill-opacity=".72"/>
+    <rect x="302" y="660" width="222" height="6" rx="3" fill="#223044"/>
+    <rect x="302" y="660" width="172" height="6" rx="3" fill="#6B9BFF"/>
+  </g>
+  <g>
+    <rect x="580" y="616" width="324" height="78" rx="16" fill="#16202E" stroke="#24344A" stroke-width="1.5"/>
+    <circle cx="616" cy="652" r="16" fill="#1D2B42" stroke="#4FD1C5" stroke-width="1.5"/>
+    <path d="M609 657 H623 M609 652 H618 M609 647 H623" stroke="#4FD1C5" stroke-width="2" stroke-linecap="round"/>
+    <rect x="646" y="642" width="118" height="9" rx="4.5" fill="#DCE6F2" fill-opacity=".72"/>
+    <rect x="646" y="660" width="222" height="6" rx="3" fill="#223044"/>
+    <rect x="646" y="660" width="142" height="6" rx="3" fill="#4FD1C5"/>
+  </g>
+  <g>
+    <rect x="924" y="616" width="228" height="78" rx="16" fill="#16202E" stroke="#24344A" stroke-width="1.5"/>
+    <circle cx="960" cy="652" r="16" fill="#1D2B42" stroke="#E3B341" stroke-width="1.5"/>
+    <circle cx="960" cy="652" r="5" fill="#E3B341"/>
+    <rect x="990" y="642" width="92" height="9" rx="4.5" fill="#DCE6F2" fill-opacity=".72"/>
+    <rect x="990" y="660" width="130" height="6" rx="3" fill="#223044"/>
+    <rect x="990" y="660" width="104" height="6" rx="3" fill="#E3B341"/>
+  </g>
 </svg>

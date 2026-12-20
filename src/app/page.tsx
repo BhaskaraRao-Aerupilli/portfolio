@@ -47,7 +47,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink flex flex-col">
+    <div id="top" className="min-h-screen bg-canvas text-ink flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

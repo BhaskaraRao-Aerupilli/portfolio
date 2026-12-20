@@ -104,7 +104,7 @@ export default function ContactSection({ settings }: ContactSectionProps) {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-surface-secondary text-ink-secondary transition-colors hover:border-[color:var(--accent)] hover:text-accent"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface-secondary text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
               </button>
@@ -116,7 +116,7 @@ export default function ContactSection({ settings }: ContactSectionProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="card-premium p-5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent mb-3">
+              <span className="icon-chip h-9 w-9 mb-3">
                 <MapPin className="w-4 h-4" />
               </span>
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1">
@@ -126,7 +126,7 @@ export default function ContactSection({ settings }: ContactSectionProps) {
             </div>
 
             <div className="card-premium p-5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent mb-3">
+              <span className="icon-chip h-9 w-9 mb-3">
                 <Mail className="w-4 h-4" />
               </span>
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1">
@@ -175,15 +175,10 @@ export default function ContactSection({ settings }: ContactSectionProps) {
         {/* Form */}
         <div className="lg:col-span-7">
           <div className="card-premium relative overflow-hidden p-6 sm:p-8">
-            <div
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-accent via-accent-2 to-accent-3"
-              aria-hidden="true"
-            />
-
             {submitted ? (
               <div className="py-14 text-center space-y-4">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-2 text-white shadow-[0_18px_40px_-12px_rgba(79,107,255,0.7)]">
-                  <CheckCircle2 className="w-8 h-8" />
+                <div className="icon-chip mx-auto h-14 w-14 rounded-lg text-emerald-500">
+                  <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h3 className="font-display text-xl font-semibold text-ink">
                   Message received

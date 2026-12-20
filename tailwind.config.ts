@@ -16,10 +16,14 @@ const config: Config = {
         ink: "rgb(var(--text-primary-rgb) / <alpha-value>)",
         "ink-secondary": "rgb(var(--text-secondary-rgb) / <alpha-value>)",
         "ink-muted": "rgb(var(--text-muted-rgb) / <alpha-value>)",
-        hairline: "rgb(var(--border-subtle-rgb) / var(--border-subtle-alpha))",
+        hairline: {
+          DEFAULT: "rgb(var(--border-subtle-rgb) / var(--border-subtle-alpha))",
+          strong: "var(--border-strong)",
+        },
         accent: {
           DEFAULT: "rgb(var(--accent-rgb) / <alpha-value>)",
           soft: "var(--accent-soft)",
+          solid: "rgb(var(--accent-solid-rgb) / <alpha-value>)",
           2: "rgb(var(--accent-2-rgb) / <alpha-value>)",
           3: "rgb(var(--accent-3-rgb) / <alpha-value>)",
         },

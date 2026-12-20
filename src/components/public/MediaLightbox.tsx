@@ -55,12 +55,12 @@ export default function MediaLightbox({ certificate, onClose }: MediaLightboxPro
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl border border-hairline bg-surface shadow-2xl">
+      <div className="relative z-10 w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl border border-hairline bg-surface shadow-2xl">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface/90 text-ink-secondary shadow-md backdrop-blur transition-colors hover:text-ink hover:border-[color:var(--accent)]"
+          className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface text-ink-secondary shadow-[var(--shadow-card)] transition-colors hover:border-hairline-strong hover:text-ink"
         >
           <X className="w-4 h-4" />
         </button>
