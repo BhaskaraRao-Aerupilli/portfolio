@@ -9,7 +9,7 @@ import ContactSection from "@/components/public/ContactSection";
 import Footer from "@/components/public/Footer";
 import { getPublicPortfolioData } from "@/lib/data";
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 export default async function HomePage() {
   const { hero, projects, certificates, skills, experience, settings } =

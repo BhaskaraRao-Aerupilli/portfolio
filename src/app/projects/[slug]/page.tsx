@@ -8,7 +8,7 @@ import ProjectDetailView from '@/components/public/ProjectDetailView';
 import { authOptions } from '@/lib/auth';
 import { getProjectBySlug, getSiteSettings } from '@/lib/data';
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 interface ProjectPageProps {
   params: { slug: string };

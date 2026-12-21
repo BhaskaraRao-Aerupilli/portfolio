@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Github,
   Linkedin,
-  FileText,
   MapPin,
   Cloud,
   Code2,
@@ -212,17 +211,6 @@ export default function HeroSection({ data, settings, stats, skills }: HeroSecti
                       className="flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-transparent text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
                     >
                       <Linkedin className="w-4 h-4" />
-                    </a>
-                  )}
-                  {settings.resumeUrl && (
-                    <a
-                      href={settings.resumeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Download Resume"
-                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-hairline bg-transparent text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink"
-                    >
-                      <FileText className="w-4 h-4" />
                     </a>
                   )}
                 </div>

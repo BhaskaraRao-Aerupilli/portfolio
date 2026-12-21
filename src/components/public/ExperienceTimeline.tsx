@@ -3,9 +3,7 @@ import {
   Briefcase,
   GraduationCap,
   MapPin,
-  Download,
   CheckCircle2,
-  ArrowUpRight,
 } from 'lucide-react';
 import SectionHeading from '@/components/ui/SectionHeading';
 import MotionWrapper from '@/components/ui/MotionWrapper';
@@ -186,29 +184,6 @@ export default function ExperienceTimeline({ experience, settings }: ExperienceT
               </div>
             </div>
           </MotionWrapper>
-
-          {settings?.resumeUrl && (
-            <MotionWrapper delay={0.16}>
-              <div className="card-premium p-6">
-                <h3 className="font-display text-base font-semibold text-ink">
-                  Want the full picture?
-                </h3>
-                <p className="mt-1.5 text-sm text-ink-secondary leading-relaxed">
-                  Download my resume for a complete overview of experience, projects, and certifications.
-                </p>
-                <a
-                  href={settings.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary mt-4 w-full"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Resume</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
-                </a>
-              </div>
-            </MotionWrapper>
-          )}
         </div>
       </div>
     </section>

@@ -6,7 +6,6 @@ import {
   Mail,
   MapPin,
   ArrowUp,
-  Download,
 } from 'lucide-react';
 import type { SiteSettingsData } from '@/types';
 
@@ -120,20 +119,6 @@ export default function Footer({ settings }: FooterProps) {
               <MapPin className="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
               <span>{settings.location}</span>
             </p>
-
-            {settings.resumeUrl && (
-              <div className="mt-5">
-                <a
-                  href={settings.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary px-3.5 py-2 text-xs"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download Resume</span>
-                </a>
-              </div>
-            )}
           </div>
         </div>
 

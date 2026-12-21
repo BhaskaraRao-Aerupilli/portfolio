@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { Sun, Moon, Menu, X, Download } from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 import { useTheme } from '@/components/providers/ThemeProvider';
 
 interface NavbarProps {
@@ -142,18 +142,6 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
             )}
           </button>
 
-          {resumeUrl && (
-            <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary hidden sm:inline-flex px-3.5 py-1.5 text-xs"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Resume</span>
-            </a>
-          )}
-
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -200,18 +188,6 @@ export default function Navbar({ authorName = 'Aerupilli Bhaskara Rao', resumeUr
                 );
               })}
             </nav>
-            {resumeUrl && (
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="btn btn-primary w-full mt-2"
-              >
-                <Download className="w-4 h-4" />
-                <span>Download Resume</span>
-              </a>
-            )}
           </div>
         </div>
       )}
