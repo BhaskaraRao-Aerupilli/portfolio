@@ -181,6 +181,40 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
 
 export const FALLBACK_CERTIFICATES: CertificateItem[] = [
   {
+    "id": "cert-campuscrew-ambassador",
+    "title": "CampusCrew Official Ambassador — Certificate of Ambassadorship",
+    "issuer": "CampusCrew",
+    "issueDate": "December 2026",
+    "expiryDate": null,
+    "credentialId": "105313",
+    "credentialUrl": "https://ambassador.campuscrew.in",
+    "mediaUrl": "/certificates/campuscrew_ambassador_certificate.jpg",
+    "mediaType": "image",
+    "category": "Leadership & Community",
+    "tags": "[\"CampusCrew\",\"Official Ambassador\",\"St. Martin's Engineering College\"]",
+    "status": "PUBLISHED",
+    "order": 0,
+    "createdAt": "2026-12-26T13:45:00.000000+00:00",
+    "updatedAt": "2026-12-26T13:45:00.000000+00:00"
+  },
+  {
+    "id": "cert-campuscrew-unboxing",
+    "title": "CampusCrew Ambassador Kit Unboxing",
+    "issuer": "CampusCrew",
+    "issueDate": "December 2026",
+    "expiryDate": null,
+    "credentialId": "105313",
+    "credentialUrl": "https://ambassador.campuscrew.in",
+    "mediaUrl": "/certificates/campuscrew_ambassador_unboxing.mp4",
+    "mediaType": "video",
+    "category": "Leadership & Community",
+    "tags": "[\"CampusCrew\",\"Ambassador\",\"Unboxing\"]",
+    "status": "PUBLISHED",
+    "order": 1,
+    "createdAt": "2026-12-26T13:45:00.000000+00:00",
+    "updatedAt": "2026-12-26T13:45:00.000000+00:00"
+  },
+  {
     "id": "cmtdznkqu00068wmpj56r477i",
     "title": "Google Cloud Certified Professional Data Engineer",
     "issuer": "Google Cloud",

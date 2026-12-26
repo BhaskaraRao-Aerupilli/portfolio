@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Award, ExternalLink, Maximize2, ShieldCheck, FolderOpen } from 'lucide-react';
+import { Award, ExternalLink, Maximize2, ShieldCheck, FolderOpen, Play } from 'lucide-react';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Badge from '@/components/ui/Badge';
 import MotionWrapper from '@/components/ui/MotionWrapper';
@@ -91,14 +91,31 @@ export default function CertificatesSection({ certificates }: CertificatesSectio
                   aria-label={`View certificate: ${cert.title}`}
                   className="card-premium card-premium-hover overflow-hidden flex flex-col h-full cursor-pointer group"
                 >
-                  <div className="relative aspect-[16/10] w-full bg-white border-b border-hairline overflow-hidden">
-                    <Image
-                      src={cert.mediaUrl}
-                      alt={cert.title}
-                      fill
-                      className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.03]"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                    />
+                  <div className={`relative aspect-[16/10] w-full border-b border-hairline overflow-hidden ${cert.mediaType === 'video' ? 'bg-black' : 'bg-white'}`}>
+                    {cert.mediaType === 'video' ? (
+                      <>
+                        <video
+                          src={cert.mediaUrl}
+                          muted
+                          playsInline
+                          preload="metadata"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/35">
+                          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-ink shadow-lg">
+                            <Play className="w-4 h-4 fill-current ml-0.5" />
+                          </span>
+                        </span>
+                      </>
+                    ) : (
+                      <Image
+                        src={cert.mediaUrl}
+                        alt={cert.title}
+                        fill
+                        className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.03]"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                      />
+                    )}
                     <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg bg-black/60 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                       <Maximize2 className="w-3.5 h-3.5" />
                     </span>
